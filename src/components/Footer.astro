@@ -1,0 +1,79 @@
+---
+const productLinks = [
+  { label: 'Features', href: '/creative-asset-distribution' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'MCP Server', href: '/mcp-server-publish-creative-assets' },
+  { label: 'Docs', href: '/docs.html' },
+];
+const resourceLinks = [
+  { label: 'Asset Distribution', href: '/creative-asset-distribution' },
+  { label: 'Asset Pipeline', href: '/creative-asset-pipeline' },
+  { label: 'Multi-Destination', href: '/multi-destination-asset-publishing' },
+  { label: 'For Agencies', href: '/creative-asset-publishing-agencies' },
+  { label: 'Headless CMS', href: '/headless-cms-asset-delivery' },
+  { label: 'Lightroom to CMS', href: '/lightroom-to-headless-cms' },
+  { label: 'Canva to CMS', href: '/canva-to-cms' },
+  { label: 'Figma to CMS', href: '/figma-to-cms' },
+];
+const companyLinks = [
+  { label: 'LightSync Pro', href: 'https://lightsyncpro.com' },
+  { label: 'Tag Team Design', href: 'https://tagteamdesign.com' },
+  { label: 'Privacy', href: '/privacy.html' },
+  { label: 'Terms', href: '/terms.html' },
+  { label: 'Support', href: '/support.html' },
+];
+---
+<footer style="background: var(--c-void); border-top: 1px solid var(--c-border-dark);" class="pt-16 pb-8">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div>
+        <div class="text-lg font-extrabold tracking-tight gradient-text mb-3">Syncific</div>
+        <p class="text-sm text-[var(--c-text-muted)] leading-relaxed max-w-[260px]">
+          The automated delivery layer between your creative tools and your CMS platforms.
+        </p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h4 class="caption text-[rgba(255,255,255,0.25)] mb-4">Product</h4>
+        {productLinks.map(link => (
+          <a href={link.href} class="block text-sm text-[var(--c-text-muted)] py-1 hover:text-[var(--c-text-light)] transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h4 class="caption text-[rgba(255,255,255,0.25)] mb-4">Resources</h4>
+        {resourceLinks.map(link => (
+          <a href={link.href} class="block text-sm text-[var(--c-text-muted)] py-1 hover:text-[var(--c-text-light)] transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="caption text-[rgba(255,255,255,0.25)] mb-4">Company</h4>
+        {companyLinks.map(link => (
+          <a href={link.href} class="block text-sm text-[var(--c-text-muted)] py-1 hover:text-[var(--c-text-light)] transition-colors"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-[var(--c-border-dark)] pt-6 flex flex-wrap justify-between items-center gap-4 text-xs text-[var(--c-text-muted)]">
+      <span>&copy; {new Date().getFullYear()} Syncific. All rights reserved.</span>
+      <div class="flex items-center gap-4">
+        <span>Built on Cloudflare</span>
+        <span>Patent Pending &middot; U.S. App. No. 19/440,404</span>
+      </div>
+    </div>
+  </div>
+</footer>

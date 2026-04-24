@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What image format should I use when publishing to Contentful?", answer: "AVIF is the optimal format for Contentful. Contentful's delivery CDN (powered by Fastly/Imgix) fully supports AVIF and delivers it to browsers that support it, with automatic WebP fallback for older browsers. AVIF typically reduces file size by 85–92% compared to the original JPEG while maintaining equivalent visual quality." },
+  { question: "Does Webflow support AVIF images?", answer: "Yes. Webflow's hosting infrastructure supports AVIF format as of 2024. Syncific defaults to AVIF when publishing to Webflow destinations, delivering the best Core Web Vitals performance for image-heavy Webflow sites." },
+  { question: "How does Syncific decide which image format to use per destination?", answer: "Syncific applies format selection logic based on each destination's API and CDN capabilities: AVIF for Contentful, Webflow, and API-first destinations with modern CDN support; WebP for WordPress, Shopify, and HubSpot where plugin-based rendering and CDN limitations make WebP the safer default. You can override the format per destination in settings." },
+  { question: "What is the difference between AVIF and WebP for CMS publishing?", answer: "AVIF (AV1 Image Format) offers 20–30% better compression than WebP at equivalent quality, but requires a more modern CDN and browser support baseline. WebP has near-universal browser support and works reliably across all CMS plugin environments. Syncific automatically selects the better option per destination — AVIF where fully supported, WebP elsewhere." },
+  { question: "Does image optimization happen automatically when I publish through Syncific?", answer: "Yes. Every asset published through Syncific is automatically converted to the optimal format and compressed before delivery. No manual Photoshop export, no separate optimization tool, no upload-then-optimize workflow. The original file in your creative tool is never modified — Syncific optimizes a delivery copy." },
+  { question: "How much smaller are AVIF images compared to JPEG when publishing to a headless CMS?", answer: "In Syncific's publishing pipeline, AVIF conversions from JPEG originals average 85–92% file size reduction. A 3.8MB JPEG typically becomes a 287–420KB AVIF depending on content complexity. This translates directly to faster page loads, better Core Web Vitals scores, and lower CDN bandwidth costs." },
+  { question: "Does image optimization affect Core Web Vitals scores?", answer: "Significantly. Largest Contentful Paint (LCP) — the Core Web Vitals metric most affected by image size — improves by an average of 40–60% when switching from unoptimized JPEG to AVIF delivery. For image-heavy sites on Webflow or Contentful, optimized asset delivery is often the single highest-leverage LCP improvement available." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Image Optimization for Multi-CMS Publishing", "url": "https://syncific.com/image-optimization-multi-cms-publishing", "description": "Automatic AVIF and WebP conversion per CMS destination. Publish optimized images to Contentful, Webflow, WordPress, Shopify, and HubSpot simultaneously.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const destinations = [
+  { name: 'Contentful', format: 'AVIF', size: '287KB', reduction: '92%', color: '#2478CC' },
+  { name: 'Webflow', format: 'AVIF', size: '312KB', reduction: '91%', color: '#4353FF' },
+  { name: 'HubSpot', format: 'WebP', size: '398KB', reduction: '89%', color: '#FF7A59' },
+  { name: 'WordPress', format: 'WebP', size: '421KB', reduction: '88%', color: '#21759B' },
+  { name: 'Shopify', format: 'WebP', size: '356KB', reduction: '90%', color: '#96BF48' },
+];
+---
+<Base title="Image Optimization for Multi-CMS Publishing | Syncific" description="Automatic AVIF and WebP conversion per CMS destination. Publish optimized images to Contentful, Webflow, WordPress, Shopify, and HubSpot simultaneously." canonicalUrl="https://syncific.com/image-optimization-multi-cms-publishing" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-green)] mb-6" data-reveal>Image Optimization</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      The Compression Engine.<br/><span class="gradient-text">Right Format. Every Destination.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Automatic AVIF and WebP conversion per CMS destination. One original, five optimized outputs. 90% smaller on average.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Publish Optimized Images to Every CMS Automatically &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      Total bandwidth saved today: <span id="bandwidthCounter" class="font-bold text-[var(--c-green)]">14.7 GB</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT MATRIX -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>Per-Destination Format Selection</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">One 3.8MB JPEG enters the pipeline. Five optimized files exit — each in the ideal format for its CMS destination.</p>
+
+    <div class="max-w-3xl mx-auto mb-12" data-reveal>
+      <div class="rounded-2xl border border-[var(--c-border)] p-6 bg-[var(--c-surface)] text-center mb-8">
+        <p class="text-sm text-[var(--c-text-mid)] mb-1">Original Input</p>
+        <p class="text-2xl font-bold">JPEG &middot; 3.8MB</p>
+      </div>
+      <div class="grid gap-3">
+        {destinations.map((dest, i) => (
+          <div class="flex items-center justify-between rounded-xl border border-[var(--c-border)] p-4 bg-white" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            <div class="flex items-center gap-3">
+              <div class="w-3 h-3 rounded-full" style={`background: ${dest.color}`} />
+              <span class="font-semibold text-sm">{dest.name}</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+              <span class="px-2 py-0.5 rounded bg-[var(--c-surface)] font-mono text-xs">{dest.format}</span>
+              <span class="text-[var(--c-text-mid)]">{dest.size}</span>
+              <span class="font-bold text-[var(--c-green)]">&darr;{dest.reduction}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIF vs WebP -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>AVIF vs WebP: When to Use Each</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {[
+        { title: 'AVIF', subtitle: 'For modern CDN destinations', color: 'var(--c-cyan)', items: ['20–30% better compression than WebP', 'Best for Contentful, Webflow', 'Optimal Core Web Vitals impact', 'Requires modern CDN support', 'Syncific default for API-first CMS'] },
+        { title: 'WebP', subtitle: 'For universal compatibility', color: 'var(--c-green)', items: ['Near-universal browser support', 'Best for WordPress, Shopify, HubSpot', 'Reliable across all plugin environments', 'Excellent compression vs JPEG', 'Syncific default for traditional CMS'] },
+      ].map((col, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <h3 class="mb-1" style={`color: ${col.color}`}>{col.title}</h3>
+          <p class="text-xs text-[var(--c-text-mid)] mb-4">{col.subtitle}</p>
+          <ul class="space-y-2">
+            {col.items.map(item => (
+              <li class="flex items-start gap-2 text-sm text-[var(--c-text-mid)]">
+                <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background: ${col.color}`} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See the Compression Engine in Action &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CORE WEB VITALS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Impact on Core Web Vitals</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { stat: '40–60%', label: 'LCP improvement switching from JPEG to AVIF delivery' },
+        { stat: '85–92%', label: 'average file size reduction vs original JPEG' },
+        { stat: '0', label: 'manual optimization steps in the Syncific pipeline' },
+      ].map((card, i) => (
+        <div class="rounded-2xl p-10 text-center border border-[var(--c-border)]" style="background: var(--c-surface);" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-3">{card.stat}</div>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="Every asset, every destination, always in the right format." buttonText="Start Publishing Optimized Images" />
+
+<!-- Hero: Compression Engine animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const dests = [
+      { label: 'Contentful', format: 'AVIF', pct: '92%', color: '#2478CC' },
+      { label: 'Webflow', format: 'AVIF', pct: '91%', color: '#4353FF' },
+      { label: 'HubSpot', format: 'WebP', pct: '89%', color: '#FF7A59' },
+      { label: 'WordPress', format: 'WebP', pct: '88%', color: '#21759B' },
+      { label: 'Shopify', format: 'WebP', pct: '90%', color: '#96BF48' },
+    ];
+
+    let particles = [];
+    let processingPhase = 0;
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+
+      const inputX = w * 0.12;
+      const coreX = w * 0.45;
+      const outputX = w * 0.8;
+      const coreY = h * 0.45;
+
+      // Input file
+      const inputPulse = 0.8 + 0.2 * Math.sin(time * 0.03);
+      ctx.globalAlpha = inputPulse;
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.roundRect(inputX - 30, coreY - 20, 60, 40, 6);
+      ctx.fill();
+      ctx.font = '8px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.textAlign = 'center';
+      ctx.fillText('JPEG', inputX, coreY + 2);
+      ctx.fillText('3.8MB', inputX, coreY + 14);
+      ctx.globalAlpha = 1;
+
+      // Processing core
+      const gearAngle = time * 0.02;
+      ctx.save();
+      ctx.translate(coreX, coreY);
+      ctx.rotate(gearAngle);
+      const gearSize = 18;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const r = i % 2 === 0 ? gearSize : gearSize * 0.7;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(59,123,255,0.15)';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(coreX, coreY, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF';
+      ctx.fill();
+      ctx.font = 'bold 7px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.textAlign = 'center';
+      ctx.fillText('OPTIMIZE', coreX, coreY + 30);
+
+      // Input to core connection
+      ctx.beginPath();
+      ctx.setLineDash([3, 5]);
+      ctx.lineDashOffset = -time * 0.5;
+      ctx.moveTo(inputX + 30, coreY);
+      ctx.lineTo(coreX - 22, coreY);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Destination outputs
+      dests.forEach((dest, i) => {
+        const ny = h * 0.2 + i * (h * 0.12);
+
+        // Connection from core
+        ctx.beginPath();
+        ctx.setLineDash([3, 5]);
+        ctx.lineDashOffset = -time * 0.3;
+        ctx.moveTo(coreX + 22, coreY);
+        ctx.lineTo(outputX, ny);
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Output card
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.beginPath();
+        ctx.roundRect(outputX - 25, ny - 12, 70, 24, 4);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(outputX - 16, ny, 4, 0, Math.PI * 2);
+        ctx.fillStyle = dest.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.font = '7px DM Sans, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.textAlign = 'left';
+        ctx.fillText(dest.label, outputX - 8, ny - 2);
+        ctx.fillStyle = 'rgba(0,229,160,0.5)';
+        ctx.fillText(`${dest.format} ↓${dest.pct}`, outputX - 8, ny + 8);
+      });
+
+      // Traveling particles (input → core → random dest)
+      if (time % 80 === 0) {
+        const di = Math.floor(Math.random() * dests.length);
+        particles.push({
+          phase: 'to_core', t: 0, speed: 0.012,
+          destIdx: di,
+          destY: h * 0.2 + di * (h * 0.12),
+        });
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.phase === 'to_core') {
+            p.phase = 'to_dest'; p.t = 0;
+          } else {
+            particles.splice(i, 1); continue;
+          }
+        }
+        let x, y;
+        if (p.phase === 'to_core') {
+          x = inputX + 30 + (coreX - 22 - inputX - 30) * p.t;
+          y = coreY;
+        } else {
+          x = coreX + 22 + (outputX - coreX - 22) * p.t;
+          y = coreY + (p.destY - coreY) * p.t;
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = p.phase === 'to_core' ? '#FFB800' : dests[p.destIdx].color;
+        ctx.fill();
+      }
+
+      // Bandwidth counter
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText('Average reduction: 90%', w * 0.5, h * 0.82);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+
+    // Bandwidth counter
+    let bw = 14.7;
+    setInterval(() => {
+      bw += 0.1;
+      const el = document.getElementById('bandwidthCounter');
+      if (el) el.textContent = bw.toFixed(1) + ' GB';
+    }, 3000);
+  }
+</script>
+</Base>

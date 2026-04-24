@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is a creative asset pipeline?", answer: "A creative asset pipeline is the end-to-end workflow that takes a creative asset from initial brief through creation, review, approval, optimization, and delivery to its final published destination. It includes both the human stages (who does what) and the technical stages (how files move between systems)." },
+  { question: "What are the stages of a creative asset workflow?", answer: "The typical stages are: Brief (defining what's needed), Create (producing in Lightroom, Figma, Canva, etc.), Review (internal feedback), Approve (sign-off), Optimize (format conversion, compression), Deliver (publishing to CMS destinations), and Update (propagating changes when the source asset changes)." },
+  { question: "Where does manual work typically break down in a creative pipeline?", answer: "The most common failure points are the Optimize and Deliver stages — manually exporting files, converting formats, and re-uploading to each CMS platform. The Update stage is where assets go stale: there's no automated way to know which CMS instances are showing an outdated version of a changed asset." },
+  { question: "How does Syncific fit into a creative asset pipeline?", answer: "Syncific automates the final three stages: Optimize (automatic AVIF/WebP conversion per destination), Deliver (pushing to all connected CMS platforms simultaneously), and Update (detecting source changes and propagating them to every destination in place, without breaking links or layouts)." },
+  { question: "Can Syncific automate the entire pipeline or just the delivery stage?", answer: "Syncific focuses on the Optimize, Deliver, and Update stages — the technical delivery half of the pipeline. The creative stages (Brief, Create, Review, Approve) remain in your existing tools. Syncific connects to those tools as sources and takes over from the moment an asset is ready to publish." },
+  { question: "How is a creative asset pipeline different from a DAM workflow?", answer: "A DAM workflow is primarily about organization, search, and governance of a centralized asset library. A creative asset pipeline is about the movement of assets through a workflow from creation to published destination. DAMs store. Pipelines deliver. Syncific is the delivery layer, not a DAM replacement." },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", "name": "The Creative Asset Pipeline", "url": "https://syncific.com/creative-asset-pipeline", "description": "Map every stage of your creative asset pipeline — from brief to published CMS — and find where automation eliminates the manual gaps.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+    { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+  ]
+};
+
+const stages = [
+  { name: 'Brief', icon: '📋', who: 'Creative Director', gap: 'Requirements lost in email threads' },
+  { name: 'Create', icon: '🎨', who: 'Designer / Photographer', gap: 'Files scattered across tools' },
+  { name: 'Review', icon: '👁', who: 'Team Lead', gap: 'Feedback loops in wrong channels' },
+  { name: 'Approve', icon: '✓', who: 'Stakeholder', gap: 'Approval bottlenecks delay publishing' },
+  { name: 'Optimize', icon: '⚡', who: 'Syncific (automated)', gap: 'Manual Photoshop export per format' },
+  { name: 'Deliver', icon: '🚀', who: 'Syncific (automated)', gap: 'Upload to each CMS separately' },
+  { name: 'Update', icon: '🔄', who: 'Syncific (automated)', gap: 'No way to propagate source changes' },
+];
+---
+<Base title="The Creative Asset Pipeline: From Creative Tool to Published CMS | Syncific" description="Map every stage of your creative asset pipeline — from brief to published CMS — and find where automation eliminates the manual gaps." canonicalUrl="https://syncific.com/creative-asset-pipeline" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[20%] left-[30%]" style="background: rgba(0,212,255,0.1);"></div>
+
+  <!-- Pipeline animation -->
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-cyan)] mb-6" data-reveal>The Creative Asset Pipeline</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      Your Creative Asset Pipeline Is Broken.<br/><span class="gradient-text">Here's What It Should Look Like.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Map every stage from brief to published CMS — and find where automation eliminates the manual gaps.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white transition-all hover:-translate-y-0.5" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Automate Your Delivery Pipeline &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- 7 STAGES -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>The 7 Stages of a Creative Asset Pipeline</h2>
+    <div class="space-y-4">
+      {stages.map((s, i) => (
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4 p-6 rounded-2xl border border-[var(--c-border)] bg-white hover:shadow-lg transition-shadow" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <div class="flex items-center gap-4 md:w-48 flex-shrink-0">
+            <span class="text-2xl">{s.icon}</span>
+            <div>
+              <div class="font-bold text-lg">{s.name}</div>
+              <div class="text-xs text-[var(--c-text-mid)]">{s.who}</div>
+            </div>
+          </div>
+          <div class="flex-1 text-sm text-[var(--c-text-mid)]">
+            <span class="font-semibold text-[var(--c-amber)]">Manual gap:</span> {s.gap}
+          </div>
+          {i >= 4 && (
+            <span class="text-xs font-bold px-3 py-1 rounded-full" style="background: var(--c-green-glow); color: var(--c-green);">
+              Automated by Syncific
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- FAILURE POINTS -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>Where Manual Handoffs Break</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">The last three stages are where creative teams lose the most time — and where the most errors occur.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { title: 'The Export Bottleneck', desc: 'Manually exporting from Lightroom, converting in Photoshop, saving in the right format for each CMS. Repeated for every asset, every destination.', color: 'var(--c-amber)' },
+        { title: 'The Upload Treadmill', desc: 'Logging into WordPress. Uploading. Logging into Shopify. Uploading again. Logging into Contentful. Uploading again. For every single asset.', color: 'var(--c-amber)' },
+        { title: 'The Stale Asset Problem', desc: 'Source asset changes. Which CMS has the old version? All of them? Some? There\'s no map between source and destination to know.', color: 'var(--c-amber)' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="w-2 h-2 rounded-full mb-4" style={`background: ${card.color}`} />
+          <h3 class="mb-3">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See the Pipeline Running Live &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-24 md:py-32" style="background: var(--c-dark);">
+  <div class="max-w-[900px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      {[
+        { stat: '47 min', label: 'saved per publish cycle' },
+        { stat: '0', label: 'duplicate uploads' },
+        { stat: '5', label: 'destinations updated simultaneously' },
+      ].map((s, i) => (
+        <div data-reveal data-delay={String(i + 1)}>
+          <div class="text-4xl md:text-5xl font-black gradient-text mb-2">{s.stat}</div>
+          <div class="text-sm text-[var(--c-text-muted)]">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="Stop managing the pipeline manually. Let Syncific run it." buttonText="Automate Your Pipeline" />
+
+<!-- Hero Animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const stageNames = ['Brief', 'Create', 'Review', 'Approve', 'Optimize', 'Deliver', 'Update'];
+    const stageColors = ['#4A5568', '#4A5568', '#4A5568', '#4A5568', '#00D4FF', '#00E5A0', '#3B7BFF'];
+    let activeStage = 0;
+    let stageTimer = 0;
+    let progressPct = 0;
+
+    function draw() {
+      time++;
+      stageTimer++;
+      ctx.clearRect(0, 0, w, h);
+
+      const startX = w * 0.08;
+      const endX = w * 0.92;
+      const y = h * 0.52;
+      const spacing = (endX - startX) / (stageNames.length - 1);
+
+      // Progress
+      if (stageTimer > 60) { stageTimer = 0; activeStage = (activeStage + 1) % stageNames.length; }
+      progressPct = (activeStage + stageTimer / 60) / stageNames.length;
+
+      // Connecting line
+      ctx.beginPath();
+      ctx.moveTo(startX, y);
+      ctx.lineTo(endX, y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Progress line
+      ctx.beginPath();
+      ctx.moveTo(startX, y);
+      ctx.lineTo(startX + (endX - startX) * progressPct, y);
+      ctx.strokeStyle = 'var(--c-cyan)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Stage nodes
+      stageNames.forEach((name, i) => {
+        const x = startX + i * spacing;
+        const isActive = i <= activeStage;
+        const isCurrent = i === activeStage;
+
+        ctx.beginPath();
+        ctx.arc(x, y, isCurrent ? 10 : 7, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? stageColors[i] : 'rgba(255,255,255,0.1)';
+        ctx.fill();
+
+        if (isCurrent) {
+          ctx.beginPath();
+          ctx.arc(x, y, 16, 0, Math.PI * 2);
+          ctx.strokeStyle = stageColors[i];
+          ctx.globalAlpha = 0.3;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        if (isActive && i < activeStage) {
+          ctx.font = 'bold 10px DM Sans';
+          ctx.fillStyle = 'rgba(0,229,160,0.7)';
+          ctx.textAlign = 'center';
+          ctx.fillText('✓', x, y + 4);
+        }
+
+        ctx.font = '10px DM Sans';
+        ctx.fillStyle = isActive ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.2)';
+        ctx.textAlign = 'center';
+        ctx.fillText(name, x, y + 28);
+      });
+
+      // Timer
+      const elapsed = Math.floor(progressPct * 14);
+      ctx.font = '11px DM Sans';
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Pipeline: 0:00:${String(elapsed).padStart(2, '0')}`, w / 2, y + 50);
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.fillText('Manual: 0:47:00', w / 2, y + 64);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

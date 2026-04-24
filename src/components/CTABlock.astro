@@ -1,0 +1,33 @@
+---
+interface Props {
+  headline: string;
+  buttonText?: string;
+  buttonUrl?: string;
+}
+const { headline, buttonText = 'Start Free Trial', buttonUrl = 'https://app.syncific.com' } = Astro.props;
+---
+<section class="relative py-28 md:py-36 overflow-hidden" style="background: var(--c-void);">
+  <!-- Grid bg -->
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  <!-- Glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+    style="background: radial-gradient(ellipse, var(--c-primary-glow), rgba(0,212,255,0.06), transparent 60%); filter: blur(40px);">
+  </div>
+
+  <div class="relative max-w-[1160px] mx-auto px-6 md:px-12 text-center">
+    <h2 class="text-[var(--c-text-light)] mb-4" data-reveal>{headline}</h2>
+    <p class="text-[var(--c-text-muted)] text-lg mb-8 max-w-lg mx-auto" data-reveal data-delay="1">
+      No plugin required on destination sites. Cancel anytime.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4" data-reveal data-delay="2">
+      <a href={buttonUrl}
+        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white transition-all hover:-translate-y-0.5"
+        style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow), 0 4px 14px rgba(0,0,0,0.3);">
+        {buttonText} &rarr;
+      </a>
+      <a href="/#pricing" class="text-sm font-semibold text-[var(--c-text-muted)] hover:text-[var(--c-text-light)] transition-colors">
+        Compare plans &rarr;
+      </a>
+    </div>
+  </div>
+</section>

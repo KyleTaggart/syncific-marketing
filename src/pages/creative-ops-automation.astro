@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What does a creative ops manager do?", answer: "A creative ops manager oversees the operational infrastructure supporting creative teams — managing workflows, tool stacks, asset pipelines, brand governance, and the systems that move work from brief to published output. The role exists because creative production at scale requires operational discipline, not just creative talent." },
+  { question: "Where does asset publishing fit in a creative operations workflow?", answer: "Asset publishing is the last mile of the creative ops workflow — the handoff between 'asset approved' and 'asset live.' It's often the most manual, error-prone stage: downloading from creative tools, converting formats, uploading to multiple CMS platforms, and verifying delivery. Syncific automates this entire stage." },
+  { question: "What tools do creative ops teams use for asset management?", answer: "Typical creative ops stacks include: creative tools (Lightroom, Figma, Canva) for asset production; a DAM (Bynder, Brandfolder, Air) for asset governance; project management (Asana, Monday) for workflow tracking; and CMS platforms (WordPress, Contentful, Webflow, HubSpot) for publishing. Syncific sits between the creative tools and the CMS destinations — the layer most stacks are missing." },
+  { question: "How can Syncific help a creative ops team publish assets faster?", answer: "Syncific eliminates the manual publishing stage entirely: assets move from approved creative tool directly to all CMS destinations in one operation, automatically optimized for each platform. Creative ops teams using Syncific report reclaiming 20–45 hours per month previously spent on manual upload workflows." },
+  { question: "What is the difference between creative ops and a DAM?", answer: "Creative ops is the discipline — the people, processes, and systems managing the creative workflow. A DAM is one tool within that discipline, focused on asset storage and governance. Creative ops encompasses the entire lifecycle from brief to published output, including the delivery stage a DAM doesn't cover." },
+  { question: "Can AI agents replace manual creative ops asset publishing tasks?", answer: "For the specific task of moving assets from creative tools to CMS platforms, yes. Syncific's MCP server lets Claude autonomously execute publishing workflows — browsing sources, running diffs, publishing assets, generating alt text — on instruction. Creative ops teams can delegate entire publishing batches to Claude via a single prompt." },
+  { question: "What does a modern creative ops tech stack look like in 2026?", answer: "The emerging 2026 creative ops stack: creative tools (Lightroom, Figma, Canva) → asset distribution platform (Syncific) → CMS destinations (Contentful, Webflow, WordPress, HubSpot) → AI orchestration (Claude via MCP) → performance analytics (GSC, platform analytics). The distribution platform is the newest and most underbuilt layer in most stacks." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Creative Ops Automation", "url": "https://syncific.com/creative-ops-automation", "description": "Automate the last mile of creative operations — asset publishing from creative tools to every CMS destination. Reclaim 20–45 hours per month.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const columns = [
+  { title: 'Briefed', color: 'var(--c-text-mid)', count: 3 },
+  { title: 'In Creation', color: 'var(--c-amber)', count: 4 },
+  { title: 'Ready to Publish', color: 'var(--c-cyan)', count: 5 },
+  { title: 'Published', color: 'var(--c-green)', count: 12 },
+];
+---
+<Base title="Creative Ops Automation | Syncific" description="Automate the last mile of creative operations — asset publishing from creative tools to every CMS destination. Reclaim 20–45 hours per month." canonicalUrl="https://syncific.com/creative-ops-automation" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-cyan)] mb-6" data-reveal>Creative Ops Automation</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      The Ops Dashboard.<br/><span class="gradient-text">Automate the Last Mile.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Asset publishing is the most manual stage in creative operations. Syncific automates it entirely — from approved creative tool to every CMS destination in one operation.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Give Your Creative Ops Team a Publishing Platform &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      <span id="publishedCounter">847</span> published this month &middot; <span id="savedCounter">23.4</span> hours saved vs manual
+    </div>
+  </div>
+</section>
+
+<!-- KANBAN OVERVIEW -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>The Creative Ops Workflow</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">Assets move through four stages. Syncific automates the transition from "Ready to Publish" to "Published" — the stage that costs the most time.</p>
+    <div class="grid md:grid-cols-4 gap-6">
+      {columns.map((col, i) => (
+        <div class="rounded-2xl border border-[var(--c-border)] p-6" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-3 h-3 rounded-full" style={`background: ${col.color}`} />
+            <h3 class="text-base">{col.title}</h3>
+          </div>
+          <div class="space-y-2">
+            {Array.from({ length: col.count }).map((_, j) => (
+              <div class="h-8 rounded-lg bg-[var(--c-surface)] border border-[var(--c-border)]" />
+            ))}
+          </div>
+          <p class="text-xs text-[var(--c-text-mid)] mt-3">{col.count} assets</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- STACK INTEGRATION -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Where Syncific Fits Your Stack</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { title: 'Creative Tools', desc: 'Lightroom, Figma, Canva, Dropbox, Shutterstock — all connected as sources. Browse and select assets without leaving Syncific.', color: 'var(--c-purple)' },
+        { title: 'Distribution Layer', desc: 'Syncific automates format optimization, multi-destination delivery, and in-place updates. The missing layer between creation and publishing.', color: 'var(--c-primary)' },
+        { title: 'CMS Destinations', desc: 'WordPress, Shopify, HubSpot, Contentful, Webflow, and custom webhooks. One publish reaches every platform simultaneously.', color: 'var(--c-green)' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="w-10 h-10 rounded-xl mb-4 flex items-center justify-center" style={`background: ${card.color}; opacity: 0.15;`}>
+            <div class="w-4 h-4 rounded-full" style={`background: ${card.color}`} />
+          </div>
+          <h3 class="mb-3" style={`color: ${card.color}`}>{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See How Syncific Fits Your Stack &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Reclaim Your Publishing Hours</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { stat: '20–45 hrs', label: 'per month reclaimed from manual uploads' },
+        { stat: '5', label: 'CMS destinations updated in one publish' },
+        { stat: '90%', label: 'average image size reduction via auto-optimization' },
+      ].map((card, i) => (
+        <div class="rounded-2xl p-10 text-center border border-[var(--c-border)]" style="background: var(--c-surface);" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-3">{card.stat}</div>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="The missing layer in every creative ops stack." buttonText="Start Publishing Free" />
+
+<!-- Hero: Kanban board animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const cols = [
+      { title: 'Briefed', color: 'rgba(255,255,255,0.3)', cards: 3 },
+      { title: 'In Creation', color: '#FFB800', cards: 4 },
+      { title: 'Ready', color: '#00D4FF', cards: 5 },
+      { title: 'Published', color: '#00E5A0', cards: 0 },
+    ];
+    let publishedCount = 0;
+    let animatingCard = null;
+    let lastPublish = 0;
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+
+      const colWidth = w * 0.18;
+      const startX = w * 0.14;
+      const topY = h * 0.22;
+      const cardH = 14;
+      const cardGap = 4;
+
+      // Draw columns
+      cols.forEach((col, ci) => {
+        const cx = startX + ci * (colWidth + w * 0.04);
+
+        // Column header
+        ctx.font = 'bold 9px DM Sans, sans-serif';
+        ctx.fillStyle = col.color;
+        ctx.textAlign = 'center';
+        ctx.fillText(col.title, cx + colWidth / 2, topY - 8);
+
+        // Column background
+        ctx.fillStyle = 'rgba(255,255,255,0.02)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 1;
+        const colH = h * 0.45;
+        ctx.beginPath();
+        ctx.roundRect(cx, topY, colWidth, colH, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cards
+        const cardCount = ci === 3 ? publishedCount : col.cards;
+        for (let j = 0; j < Math.min(cardCount, 8); j++) {
+          const cy = topY + 8 + j * (cardH + cardGap);
+          if (cy + cardH > topY + colH - 4) break;
+
+          // Glow for "Ready" column
+          if (ci === 2) {
+            ctx.fillStyle = `rgba(0,212,255,${0.04 + 0.02 * Math.sin(time * 0.05 + j)})`;
+          } else if (ci === 3) {
+            ctx.fillStyle = 'rgba(0,229,160,0.06)';
+          } else {
+            ctx.fillStyle = 'rgba(255,255,255,0.03)';
+          }
+          ctx.beginPath();
+          ctx.roundRect(cx + 4, cy, colWidth - 8, cardH, 3);
+          ctx.fill();
+
+          // Card border
+          ctx.strokeStyle = ci === 2 ? 'rgba(0,212,255,0.15)' : 'rgba(255,255,255,0.05)';
+          ctx.stroke();
+        }
+      });
+
+      // Animate card from Ready to Published
+      if (time - lastPublish > 240 && cols[2].cards > 0) {
+        lastPublish = time;
+        animatingCard = { t: 0, fromCol: 2, toCol: 3 };
+      }
+
+      if (animatingCard) {
+        animatingCard.t += 0.02;
+        const fromX = startX + animatingCard.fromCol * (colWidth + w * 0.04) + 4;
+        const toX = startX + animatingCard.toCol * (colWidth + w * 0.04) + 4;
+        const fromY = topY + 8 + (cols[2].cards - 1) * (cardH + cardGap);
+        const toY = topY + 8 + publishedCount * (cardH + cardGap);
+
+        const x = fromX + (toX - fromX) * animatingCard.t;
+        const y = fromY + (toY - fromY) * animatingCard.t - Math.sin(animatingCard.t * Math.PI) * 30;
+
+        ctx.fillStyle = 'rgba(0,229,160,0.12)';
+        ctx.beginPath();
+        ctx.roundRect(x, y, colWidth - 8, cardH, 3);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,229,160,0.3)';
+        ctx.stroke();
+
+        if (animatingCard.t >= 1) {
+          publishedCount = Math.min(publishedCount + 1, 8);
+          cols[2].cards = Math.max(cols[2].cards - 1, 0);
+          animatingCard = null;
+          // Replenish Ready column slowly
+          if (cols[2].cards < 2) cols[2].cards = 5;
+        }
+      }
+
+      // Counter
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${847 + publishedCount} published this month`, w * 0.5, h * 0.78);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+
+    // Counters
+    let pubCount = 847;
+    setInterval(() => {
+      pubCount++;
+      const el = document.getElementById('publishedCounter');
+      if (el) el.textContent = pubCount.toLocaleString();
+    }, 4000);
+  }
+</script>
+</Base>

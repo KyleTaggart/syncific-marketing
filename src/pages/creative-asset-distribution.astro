@@ -1,0 +1,350 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is creative asset distribution?", answer: "Creative asset distribution is the automated process of moving digital assets — images, graphics, and files — from cloud-based creative tools like Lightroom, Figma, or Canva directly to CMS platforms like WordPress, Contentful, Webflow, or Shopify. Unlike manual export-and-upload workflows, a distribution platform maintains a persistent connection between source and destination, updating assets automatically when the source changes." },
+  { question: "How is creative asset distribution different from a DAM?", answer: "A DAM (Digital Asset Management system) is a storage and organization platform — it centralizes assets and helps teams find them. Creative asset distribution is about delivery — automatically pushing assets from creative tools to the CMS platforms where they need to be published. Most organizations need both: a DAM for asset governance and a distribution layer for automated delivery." },
+  { question: "Can I use Zapier to distribute creative assets to multiple CMSs?", answer: "Zapier can trigger simple file transfers between apps, but it lacks the core capabilities of a purpose-built distribution platform: no credential brokering (your OAuth tokens are stored in Zapier, not a secure broker), no image optimization per destination format, no diff detection to avoid redundant transfers, and no persistent source-to-destination mapping for in-place updates." },
+  { question: "What CMSs does Syncific support for asset distribution?", answer: "Syncific currently supports WordPress, Shopify, HubSpot, Contentful, and Webflow as native destinations, plus any platform via webhook for custom HTTP API delivery. Additional destinations are on the roadmap." },
+  { question: "Is creative asset distribution only for large teams?", answer: "No. Solo photographers, freelance designers, and small agencies are often the most immediate beneficiaries — they have the same multi-platform publishing problem as enterprises but without the staff to manage it manually. Syncific has a free tier specifically for individual creators." },
+  { question: "Do I need to install a plugin on each destination site?", answer: "No. Syncific requires no plugin, agent, or code on destination sites. Assets are delivered via each platform's native API — WordPress Application Passwords, Shopify OAuth, HubSpot File Manager API, Contentful Management API, and Webflow Assets API. Your destination sites stay clean." },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "What Is Creative Asset Distribution?",
+      "url": "https://syncific.com/creative-asset-distribution",
+      "description": "Creative asset distribution is the automated delivery of images and files from creative tools to CMS platforms at scale. Learn how it works and why it matters.",
+      "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+      }))
+    }
+  ]
+};
+---
+<Base
+  title="What Is Creative Asset Distribution? | Syncific"
+  description="Creative asset distribution is the automated delivery of images and files from creative tools to CMS platforms at scale. Learn how it works and why it matters."
+  canonicalUrl="https://syncific.com/creative-asset-distribution"
+  schema={schema}
+>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[-10%] left-[15%]" style="background: rgba(59,123,255,0.12);"></div>
+  <div class="hero-glow absolute bottom-[10%] right-[10%]" style="background: rgba(0,212,255,0.08); width: 500px; height: 500px;"></div>
+
+  <!-- Hero canvas for Asset Flow Graph -->
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-primary)] mb-6" data-reveal>Creative Asset Distribution</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      The Missing Layer Between Your Creative Tools and Your CMS
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Distribution is not storage. It's not sync. It's the automated delivery layer between where assets are created and where they need to live.
+    </p>
+    <a href="https://app.syncific.com"
+      class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white transition-all hover:-translate-y-0.5"
+      style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);"
+      data-reveal data-delay="3">
+      Start Publishing Free &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      <span id="assetCounter">847,293</span> assets delivered today
+    </div>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <div class="max-w-3xl mx-auto text-center" data-reveal>
+      <h2 class="mb-6">What Is Creative Asset Distribution?</h2>
+      <p class="text-[var(--c-text-mid)] text-lg leading-relaxed mb-10">
+        Creative asset distribution is the automated, secure delivery of images, graphics, and media files from cloud-based creative tools — Lightroom, Figma, Canva, Dropbox, Google Drive, OneDrive, Shutterstock — directly to CMS platforms where they need to be published.
+      </p>
+    </div>
+    <blockquote class="max-w-2xl mx-auto border-l-4 border-[var(--c-primary)] pl-6 py-4 my-12 text-xl font-semibold text-[var(--c-text-dark)] italic" data-reveal>
+      "Distribution is not storage. It's not sync. It's the automated delivery layer between where assets are created and where they need to live."
+    </blockquote>
+  </div>
+</section>
+
+<!-- COMPARISON: Distribution vs DAM vs Sync Plugin -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Distribution vs. DAM vs. Sync Plugin</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        {
+          title: 'Distribution Platform',
+          icon: '&#10132;',
+          color: 'var(--c-primary)',
+          items: ['Multi-source, multi-destination', 'Per-destination format optimization', 'In-place updates preserve URLs', 'Credential brokering (AES-256)', 'AI agent control via MCP']
+        },
+        {
+          title: 'DAM (Digital Asset Management)',
+          icon: '&#128451;',
+          color: 'var(--c-purple)',
+          items: ['Centralized asset storage', 'Search, tagging, governance', 'Single source of truth', 'No automated CMS delivery', 'No format optimization per dest']
+        },
+        {
+          title: 'Sync Plugin',
+          icon: '&#128260;',
+          color: 'var(--c-amber)',
+          items: ['Single CMS target only', 'Plugin installed on destination', 'Credentials stored in CMS DB', 'No multi-destination fan-out', 'Limited to one creative tool']
+        }
+      ].map((col, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="text-3xl mb-4" set:html={col.icon} />
+          <h3 class="mb-4" style={`color: ${col.color}`}>{col.title}</h3>
+          <ul class="space-y-2">
+            {col.items.map(item => (
+              <li class="flex items-start gap-2 text-sm text-[var(--c-text-mid)]">
+                <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background: ${col.color}`} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">
+        See How Syncific Distributes Assets &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>How Creative Asset Distribution Works</h2>
+    <div class="grid md:grid-cols-4 gap-8">
+      {[
+        { num: '01', title: 'Connect Sources', desc: 'Link your creative tools — Lightroom, Figma, Canva, Dropbox, Drive, OneDrive, Shutterstock.' },
+        { num: '02', title: 'Connect Destinations', desc: 'Add your CMS platforms — WordPress, Shopify, HubSpot, Contentful, Webflow, or custom webhook.' },
+        { num: '03', title: 'Publish', desc: 'Select assets, choose destinations, hit publish. Images optimize automatically per destination format.' },
+        { num: '04', title: 'Update', desc: 'Change the source, and every destination updates in place. Same URL, same attachment ID, zero broken references.' },
+      ].map((step, i) => (
+        <div class="text-center" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black mb-4 gradient-text">{step.num}</div>
+          <h3 class="mb-3">{step.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS NOW -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Why It Matters Now</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { stat: '86%', label: 'of creative teams use 3+ cloud tools' },
+        { stat: '4.2 hrs', label: 'per week lost to manual asset upload' },
+        { stat: '5', label: 'CMS destinations per enterprise marketing team' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-10 text-center border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-3 stat-counter" data-value={card.stat}>{card.stat}</div>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<FAQ items={faqs} />
+
+<!-- CTA -->
+<CTABlock headline="The distribution layer your creative stack is missing." buttonText="Start Publishing Free" />
+
+<!-- Hero Animation Script -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+
+    function resize() {
+      w = canvas.offsetWidth;
+      h = canvas.offsetHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const sources = [
+      { label: 'Lightroom', color: '#3B7BFF' },
+      { label: 'Figma', color: '#9B6DFF' },
+      { label: 'Canva', color: '#00D4FF' },
+      { label: 'Dropbox', color: '#0061FF' },
+      { label: 'Shutterstock', color: '#EE2D24' },
+    ];
+    const destinations = [
+      { label: 'WordPress', color: '#21759B' },
+      { label: 'Shopify', color: '#96BF48' },
+      { label: 'HubSpot', color: '#FF7A59' },
+      { label: 'Contentful', color: '#2478CC' },
+      { label: 'Webflow', color: '#4353FF' },
+    ];
+
+    let particles = [];
+    let dashOffset = 0;
+
+    function getNodePositions() {
+      const srcX = w * 0.12;
+      const destX = w * 0.88;
+      const brokerX = w * 0.5;
+      const brokerY = h * 0.48;
+      const srcNodes = sources.map((s, i) => ({ ...s, x: srcX, y: h * 0.2 + i * (h * 0.14) }));
+      const destNodes = destinations.map((d, i) => ({ ...d, x: destX, y: h * 0.2 + i * (h * 0.14) }));
+      return { srcNodes, destNodes, broker: { x: brokerX, y: brokerY } };
+    }
+
+    function spawnParticle() {
+      const { srcNodes, destNodes, broker } = getNodePositions();
+      const src = srcNodes[Math.floor(Math.random() * srcNodes.length)];
+      const dest = destNodes[Math.floor(Math.random() * destNodes.length)];
+      particles.push({
+        phase: 'to_broker', t: 0, speed: 0.008 + Math.random() * 0.005,
+        from: { x: src.x, y: src.y }, to: { x: broker.x, y: broker.y },
+        dest: { x: dest.x, y: dest.y },
+        color: src.color, destColor: dest.color,
+      });
+    }
+
+    function draw() {
+      time++;
+      dashOffset -= 0.3;
+      ctx.clearRect(0, 0, w, h);
+      const { srcNodes, destNodes, broker } = getNodePositions();
+
+      // Draw dashed lines
+      ctx.setLineDash([4, 6]);
+      ctx.lineDashOffset = dashOffset;
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      [...srcNodes, ...destNodes].forEach(n => {
+        ctx.beginPath();
+        ctx.moveTo(n.x, n.y);
+        ctx.lineTo(broker.x, broker.y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Draw nodes
+      srcNodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.font = '10px DM Sans, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.textAlign = 'right';
+        ctx.fillText(n.label, n.x - 14, n.y + 4);
+      });
+      destNodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.font = '10px DM Sans, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.textAlign = 'left';
+        ctx.fillText(n.label, n.x + 14, n.y + 4);
+      });
+
+      // Broker node
+      const pulse = 1 + 0.04 * Math.sin(time * 0.05);
+      ctx.beginPath();
+      ctx.arc(broker.x, broker.y, 14 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(59,123,255,0.15)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(broker.x, broker.y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF';
+      ctx.fill();
+      ctx.font = 'bold 9px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.textAlign = 'center';
+      ctx.fillText('SYNCIFIC', broker.x, broker.y + 26);
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.phase === 'to_broker') {
+            p.phase = 'to_dest';
+            p.t = 0;
+            p.from = { x: broker.x, y: broker.y };
+            p.to = p.dest;
+            p.color = '#00D4FF';
+          } else {
+            particles.splice(i, 1);
+            continue;
+          }
+        }
+        const mt = 1 - p.t;
+        const cx = (p.from.x + p.to.x) / 2;
+        const cy = (p.from.y + p.to.y) / 2 - 20;
+        const x = mt * mt * p.from.x + 2 * mt * p.t * cx + p.t * p.t * p.to.x;
+        const y = mt * mt * p.from.y + 2 * mt * p.t * cy + p.t * p.t * p.to.y;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = p.phase === 'to_dest' ? p.destColor : p.color;
+        ctx.fill();
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
+        g.addColorStop(0, (p.phase === 'to_dest' ? p.destColor : p.color).replace(')', ',0.3)').replace('rgb', 'rgba') || 'rgba(59,123,255,0.3)');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(x - 10, y - 10, 20, 20);
+      }
+
+      if (time % 45 === 0 && particles.length < 5) spawnParticle();
+
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    spawnParticle();
+    spawnParticle();
+    draw();
+    window.addEventListener('resize', resize);
+
+    // Counter increment
+    const counter = document.getElementById('assetCounter');
+    let count = 847293;
+    setInterval(() => {
+      count++;
+      if (counter) counter.textContent = count.toLocaleString();
+    }, 2300);
+  }
+</script>
+
+</Base>

@@ -1,0 +1,249 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is a creative asset distribution platform?", answer: "A creative asset distribution platform is a software system that automatically delivers digital assets from creative tools (like Lightroom, Figma, or Canva) to multiple CMS destinations (like WordPress, Contentful, Webflow, or Shopify) simultaneously — handling credential security, format optimization, and persistent source-to-destination mapping. It is distinct from both DAMs (which store assets) and sync plugins (which target a single CMS)." },
+  { question: "How is a creative asset distribution platform different from a DAM?", answer: "A DAM (Digital Asset Management system) centralizes asset storage, search, and governance. A distribution platform automates asset delivery from creative tools to publishing destinations. DAMs answer 'where are my assets and who can access them?' Distribution platforms answer 'how do my approved assets get to every platform they need to live on?' Most mature creative operations need both." },
+  { question: "Can Zapier or Make replace a creative asset distribution platform?", answer: "Zapier and Make can trigger basic file transfers between apps but lack the core capabilities of a purpose-built distribution platform: secure credential brokering (credentials live in Zapier/Make's systems), per-destination format optimization, diff detection, persistent source-to-destination mapping, and in-place asset updates. They're automation tools, not asset infrastructure." },
+  { question: "What should I look for when evaluating a creative asset distribution platform?", answer: "Key criteria: credential security model (broker vs. plugin-stored), number of supported sources and destinations, per-destination format optimization, in-place update capability (preserving URLs on source changes), multi-destination fan-out performance, MCP/AI agent compatibility, and IP defensibility (patent protection signals architectural durability)." },
+  { question: "Why don't native CMS connectors solve the creative asset distribution problem?", answer: "Native CMS connectors (like the Webflow Claude connector or WordPress.com MCP) connect one CMS to one AI interface. They don't address multi-source delivery, don't handle credential brokering across creative tools, don't optimize formats per destination, and don't maintain source-to-destination asset mapping. They're CMS management tools, not asset distribution infrastructure." },
+  { question: "Is Syncific the only creative asset distribution platform on the market?", answer: "Syncific is the only purpose-built creative asset distribution platform with a patented broker architecture, multi-source support (7 creative cloud sources), multi-destination delivery (5 native CMS destinations + webhooks), and MCP-based AI agent control. DAMs, sync plugins, and automation tools occupy adjacent categories but don't constitute distribution platforms as defined here." },
+  { question: "What is the difference between Syncific and a CDN?", answer: "A CDN (Content Delivery Network) caches and serves assets that are already in your CMS to end users quickly. Syncific delivers assets from creative tools into your CMS in the first place. CDNs operate after the asset is published; Syncific operates to get the asset published. They are complementary infrastructure at different stages of the asset lifecycle." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "The Definitive Guide to Creative Asset Distribution Platforms", "url": "https://syncific.com/creative-asset-distribution-platforms", "description": "Compare creative asset distribution platforms, DAMs, sync plugins, and automation tools. Understand the landscape and where Syncific fits.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const quadrants = [
+  { title: 'Manual Upload', position: 'Manual + Single Destination', desc: 'Export from creative tool, manually upload to one CMS. The default workflow for most teams.', color: 'var(--c-text-mid)', examples: 'FTP, manual CMS upload, email attachments' },
+  { title: 'Sync Plugins', position: 'Automated + Single Destination', desc: 'Automated delivery from one source to one CMS via plugin. LightSync Pro territory.', color: 'var(--c-primary)', examples: 'LightSync Pro, native CMS connectors' },
+  { title: 'DAMs', position: 'Manual + Multi Destination', desc: 'Centralized storage with manual distribution to multiple platforms. Governance-first.', color: 'var(--c-purple)', examples: 'Bynder, Brandfolder, Air, Canto' },
+  { title: 'Distribution Platform', position: 'Automated + Multi Destination', desc: 'Automated delivery from multiple sources to multiple CMS destinations simultaneously.', color: 'var(--c-cyan)', examples: 'Syncific — the only platform in this quadrant' },
+];
+---
+<Base title="The Definitive Guide to Creative Asset Distribution Platforms | Syncific" description="Compare creative asset distribution platforms, DAMs, sync plugins, and automation tools. Understand the landscape and where Syncific fits." canonicalUrl="https://syncific.com/creative-asset-distribution-platforms" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-primary)] mb-6" data-reveal>Market Landscape</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      The Market Map.<br/><span class="gradient-text">Where Distribution Platforms Fit.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      DAMs store. Plugins sync. Automation tools connect. Distribution platforms deliver. Understand the landscape before choosing your stack.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      The Only Platform Built for This &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      The only platform in the automated + multi-destination quadrant
+    </div>
+  </div>
+</section>
+
+<!-- MARKET MAP GRID -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>The Creative Asset Tool Landscape</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">Four quadrants. Only one solves automated, multi-destination asset delivery.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      {quadrants.map((q, i) => (
+        <div class={`rounded-2xl p-8 border ${i === 3 ? 'border-[var(--c-primary)] bg-[var(--c-surface)]' : 'border-[var(--c-border)]'}`} data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style={`color: ${q.color}`}>{q.position}</p>
+          <h3 class="mb-3" style={`color: ${q.color}`}>{q.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)] mb-3">{q.desc}</p>
+          <p class="text-xs text-[var(--c-text-mid)] italic">{q.examples}</p>
+          {i === 3 && (
+            <div class="mt-4 inline-block px-3 py-1 rounded-full text-xs font-bold text-white" style="background: var(--c-primary);">
+              Syncific
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- EVALUATION CRITERIA -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>What to Look for in a Distribution Platform</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { title: 'Credential Security', desc: 'Broker architecture with AES-256 encryption at rest. Credentials never stored in CMS plugins or automation tool databases.', color: 'var(--c-cyan)' },
+        { title: 'Multi-Source Support', desc: '7+ creative cloud sources — Lightroom, Figma, Canva, Dropbox, Google Drive, OneDrive, Shutterstock — all connected via OAuth.', color: 'var(--c-primary)' },
+        { title: 'Per-Destination Optimization', desc: 'AVIF for modern CDN destinations, WebP for traditional CMS. Format selection logic per destination, not one-size-fits-all.', color: 'var(--c-green)' },
+        { title: 'In-Place Updates', desc: 'Source changes propagate to every destination — same URL, same asset ID. No broken references, no duplicate uploads.', color: 'var(--c-purple)' },
+        { title: 'AI Agent Control', desc: 'MCP server enabling Claude to execute full publishing workflows via natural language. 19 tools covering the entire asset lifecycle.', color: 'var(--c-amber)' },
+        { title: 'Patent Protection', desc: 'IP defensibility signals architectural durability. U.S. Patent App. No. 19/440,404 covers broker pattern and multi-surface activation.', color: 'var(--c-text-mid)' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-6 border border-[var(--c-border)]" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <div class="w-3 h-3 rounded-full mb-3" style={`background: ${card.color}`} />
+          <h3 class="mb-3 text-lg">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See How Syncific Fits the Landscape &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Category Comparison</h2>
+    <div class="grid md:grid-cols-4 gap-4">
+      {[
+        { title: 'Distribution Platform', color: 'var(--c-cyan)', items: ['Multi-source, multi-destination', 'Credential brokering (AES-256)', 'Per-destination format optimization', 'In-place updates', 'AI agent control (MCP)', 'Patent-protected architecture'] },
+        { title: 'DAM', color: 'var(--c-purple)', items: ['Centralized storage', 'Search and governance', 'Manual distribution', 'No format optimization', 'No automated delivery', 'Storage-first model'] },
+        { title: 'Sync Plugin', color: 'var(--c-amber)', items: ['Single CMS target', 'Plugin on destination', 'Credentials in CMS DB', 'No multi-destination', 'Limited source support', 'Destination-first model'] },
+        { title: 'Automation Tool', color: 'var(--c-text-mid)', items: ['App-to-app triggers', 'Generic file transfers', 'Credentials in platform', 'No diff detection', 'No asset tracking', 'Workflow-first model'] },
+      ].map((col, i) => (
+        <div class="rounded-2xl p-6 border border-[var(--c-border)]" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <h3 class="text-sm font-bold mb-4" style={`color: ${col.color}`}>{col.title}</h3>
+          <ul class="space-y-2">
+            {col.items.map(item => (
+              <li class="flex items-start gap-2 text-xs text-[var(--c-text-mid)]">
+                <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background: ${col.color}`} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="The category is defined. The platform is built. Start for free." buttonText="Start Publishing Free" />
+
+<!-- Hero: Market Map animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const bubbles = [
+      { label: 'Manual Upload', x: 0.25, y: 0.65, r: 30, color: 'rgba(255,255,255,0.15)', textColor: 'rgba(255,255,255,0.3)' },
+      { label: 'Sync Plugins', x: 0.25, y: 0.3, r: 22, color: 'rgba(59,123,255,0.2)', textColor: 'rgba(59,123,255,0.5)' },
+      { label: 'DAMs', x: 0.7, y: 0.65, r: 24, color: 'rgba(155,109,255,0.2)', textColor: 'rgba(155,109,255,0.5)' },
+      { label: 'Syncific', x: 0.7, y: 0.3, r: 26, color: 'rgba(0,212,255,0.25)', textColor: '#00D4FF', highlight: true },
+    ];
+
+    let fadeIn = 0;
+
+    function draw() {
+      time++;
+      if (fadeIn < 1) fadeIn += 0.005;
+      ctx.clearRect(0, 0, w, h);
+
+      const ox = w * 0.15;
+      const oy = h * 0.18;
+      const gw = w * 0.7;
+      const gh = h * 0.55;
+      const cx = ox + gw / 2;
+      const cy = oy + gh / 2;
+
+      // Axes
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      // X axis
+      ctx.beginPath();
+      ctx.moveTo(ox, cy);
+      ctx.lineTo(ox + gw, cy);
+      ctx.stroke();
+      // Y axis
+      ctx.beginPath();
+      ctx.moveTo(cx, oy);
+      ctx.lineTo(cx, oy + gh);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.font = '8px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText('Single Destination', ox + gw * 0.2, cy + gh * 0.52 + 12);
+      ctx.fillText('Multi-Destination', ox + gw * 0.8, cy + gh * 0.52 + 12);
+      ctx.save();
+      ctx.translate(ox - 12, cy);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Manual', 0 + gh * 0.25, 0);
+      ctx.fillText('Automated', 0 - gh * 0.25, 0);
+      ctx.restore();
+
+      // Draw bubbles
+      bubbles.forEach((b, i) => {
+        const bx = ox + b.x * gw;
+        const by = oy + b.y * gh;
+        const alpha = Math.min(fadeIn, (i + 1) * 0.25);
+
+        ctx.globalAlpha = alpha;
+
+        // Bubble
+        if (b.highlight) {
+          const pulse = 1 + 0.05 * Math.sin(time * 0.04);
+          // Glow
+          ctx.beginPath();
+          ctx.arc(bx, by, b.r * pulse * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,212,255,0.08)';
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r + (b.highlight ? 2 * Math.sin(time * 0.04) : 0), 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.fill();
+
+        // Label
+        ctx.font = b.highlight ? 'bold 9px DM Sans, sans-serif' : '8px DM Sans, sans-serif';
+        ctx.fillStyle = b.textColor;
+        ctx.textAlign = 'center';
+        ctx.fillText(b.label, bx, by + 4);
+
+        // "You are here" for Syncific
+        if (b.highlight && fadeIn > 0.8) {
+          ctx.font = '7px DM Sans, sans-serif';
+          ctx.fillStyle = 'rgba(0,212,255,0.6)';
+          ctx.fillText('▲ You are here', bx, by + b.r + 14);
+        }
+
+        ctx.globalAlpha = 1;
+      });
+
+      // Orbiting cursor
+      const orbitAngle = time * 0.008;
+      const orbitR = Math.min(gw, gh) * 0.42;
+      const orbitX = cx + Math.cos(orbitAngle) * orbitR;
+      const orbitY = cy + Math.sin(orbitAngle) * orbitR * 0.6;
+      ctx.beginPath();
+      ctx.arc(orbitX, orbitY, 2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.fill();
+
+      // Counter
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText('The only platform in this quadrant', w * 0.5, h * 0.82);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "How long does it take to manually publish assets to 5 CMSs?", answer: "A typical manual workflow — exporting from Lightroom, compressing to WebP, and uploading separately to WordPress, Shopify, HubSpot, Contentful, and Webflow — takes between 35 and 60 minutes per publish cycle depending on asset volume. With Syncific, the same publish completes in under 30 seconds." },
+  { question: "What is the average cost of manual asset publishing for a creative agency?", answer: "At a blended hourly rate of $75, a 47-minute manual publish cycle costs approximately $59 in team time. For an agency publishing assets across 5 client CMS platforms 3 times per week, that's over $9,000 per year in publishing overhead alone — before accounting for errors and re-uploads." },
+  { question: "What does Syncific automate in a typical asset publishing workflow?", answer: "Syncific automates format optimization (AVIF/WebP conversion per destination), multi-platform delivery (simultaneous push to all connected CMSs), and in-place updates (replacing assets across every destination when the source changes). The manual steps it eliminates: export, compress, upload per platform, verify, re-upload on error." },
+  { question: "How quickly does Syncific pay for itself?", answer: "For most agencies publishing assets to 3 or more destinations, Syncific pays for itself within the first week of use based on time savings alone. The Pro plan starts at $49/month — typically less than one hour of team time at agency billing rates." },
+  { question: "Can Syncific replace a VA or coordinator managing asset uploads?", answer: "For the specific task of moving assets from creative tools to CMS platforms, yes. Syncific automates the entire upload, optimization, and delivery workflow that VAs typically handle. Teams typically redeploy that time to higher-value work rather than eliminating the role entirely." },
+  { question: "What happens when a manual upload goes wrong?", answer: "Manual upload errors — wrong file version, broken image reference, duplicate upload creating a new URL — are common and time-consuming to fix. Syncific eliminates most of these: it syncs the exact asset from the source, updates in-place preserving existing URLs, and prevents duplicates through its source-to-destination mapping." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Syncific vs. Manual Asset Publishing", "url": "https://syncific.com/syncific-vs-manual-asset-publishing", "publisher": { "@type": "Organization", "name": "Syncific" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const manualSteps = ['Export from Lightroom', 'Open Photoshop, compress', 'Upload to WordPress', 'Upload to Shopify', 'Upload to HubSpot', 'Upload to Contentful', 'Upload to Webflow'];
+---
+<Base title="Syncific vs. Manual Asset Publishing | Syncific" description="Compare manual creative asset publishing to Syncific's automated pipeline. See the time, cost, and error savings." canonicalUrl="https://syncific.com/syncific-vs-manual-asset-publishing" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-amber)] mb-6" data-reveal>Syncific vs. Manual</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      47 Minutes Per Publish.<br/><span class="gradient-text">0 Minutes With Syncific.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Stop paying your team to upload the same asset to 5 platforms. Syncific does it in one click, in 14 seconds.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Stop Paying to Upload Twice &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- THE RACE -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>The Same Task. Two Approaches.</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Manual -->
+      <div class="rounded-2xl border-2 border-[var(--c-amber)] p-8" data-reveal>
+        <div class="flex items-center gap-2 mb-6">
+          <div class="w-3 h-3 rounded-full" style="background: var(--c-amber)"></div>
+          <h3 class="text-lg">Manual Workflow</h3>
+        </div>
+        <div class="space-y-3 mb-8">
+          {manualSteps.map((step, i) => (
+            <div class="flex items-center gap-3 text-sm text-[var(--c-text-mid)]">
+              <span class="w-6 h-6 rounded-full bg-[var(--c-surface)] flex items-center justify-center text-xs font-bold">{i + 1}</span>
+              {step}
+            </div>
+          ))}
+        </div>
+        <div class="border-t border-[var(--c-border)] pt-4 space-y-1">
+          <div class="text-2xl font-black" style="color: var(--c-amber);">47:00</div>
+          <div class="text-xs text-[var(--c-text-mid)]">7 steps &middot; 5 logins &middot; 5 uploads</div>
+        </div>
+      </div>
+
+      <!-- Syncific -->
+      <div class="rounded-2xl border-2 p-8" style="border-color: var(--c-green);" data-reveal data-delay="1">
+        <div class="flex items-center gap-2 mb-6">
+          <div class="w-3 h-3 rounded-full" style="background: var(--c-green)"></div>
+          <h3 class="text-lg">Syncific</h3>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-[var(--c-text-mid)] mb-8">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background: var(--c-green-glow); color: var(--c-green);">1</span>
+          Publish from Lightroom
+        </div>
+        <div class="flex-1"></div>
+        <div class="border-t border-[var(--c-border)] pt-4 space-y-1">
+          <div class="text-2xl font-black" style="color: var(--c-green);">0:14</div>
+          <div class="text-xs text-[var(--c-text-mid)]">1 step &middot; 0 logins &middot; 0 manual uploads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVINGS CALCULATOR -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[900px] mx-auto px-6 md:px-12 text-center">
+    <h2 class="mb-16" data-reveal>What You Save</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      {[
+        { stat: '46 min 46 sec', label: 'saved per publish cycle' },
+        { stat: '2.3 hours', label: 'reclaimed per week (3 publishes)' },
+        { stat: '$9,126', label: 'saved per year at $75/hr blended rate' },
+      ].map((s, i) => (
+        <div data-reveal data-delay={String(i + 1)}>
+          <div class="text-3xl md:text-4xl font-black gradient-text mb-2">{s.stat}</div>
+          <div class="text-sm text-[var(--c-text-mid)]">{s.label}</div>
+        </div>
+      ))}
+    </div>
+    <div class="mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">Start Saving Time This Week &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="47 minutes per publish. 0 minutes with Syncific." buttonText="Start Saving Time" />
+
+<!-- Hero: Time Race -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    let manualPct = 0, syncPct = 0, phase = 0;
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+      const cy = h * 0.55;
+
+      // Phase: syncific finishes fast, manual keeps going
+      if (phase === 0) { syncPct = Math.min(1, syncPct + 0.025); if (syncPct >= 1) phase = 1; }
+      if (phase >= 0) { manualPct = Math.min(1, manualPct + 0.003); if (manualPct >= 1 && phase === 1) { phase = 2; setTimeout(() => { manualPct = 0; syncPct = 0; phase = 0; }, 3000); } }
+
+      // Manual bar
+      const barW = w * 0.35, barH = 8;
+      const mx = w * 0.1, sy = w * 0.55;
+
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.textAlign = 'left'; ctx.fillText('Manual', mx, cy - 24);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(mx, cy - 14, barW, barH);
+      ctx.fillStyle = '#FFB800';
+      ctx.fillRect(mx, cy - 14, barW * manualPct, barH);
+      const manualTime = Math.floor(manualPct * 47);
+      ctx.font = 'bold 11px DM Sans'; ctx.fillStyle = '#FFB800';
+      ctx.fillText(`${manualTime}:00`, mx + barW + 8, cy - 7);
+
+      // Syncific bar
+      const sy2 = cy + 16;
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.textAlign = 'left'; ctx.fillText('Syncific', mx, sy2 - 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(mx, sy2 + 6, barW, barH);
+      ctx.fillStyle = '#00E5A0';
+      ctx.fillRect(mx, sy2 + 6, barW * syncPct, barH);
+      ctx.font = 'bold 11px DM Sans'; ctx.fillStyle = '#00E5A0';
+      ctx.fillText(syncPct >= 1 ? '0:14 ✓' : `0:${String(Math.floor(syncPct * 14)).padStart(2, '0')}`, mx + barW + 8, sy2 + 13);
+
+      // Time saved
+      if (syncPct >= 1) {
+        ctx.font = 'bold 12px DM Sans'; ctx.fillStyle = 'rgba(0,229,160,0.5)';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Time saved: ${manualTime} min ${Math.floor(manualPct * 46)} sec`, w / 2, cy + 60);
+      }
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

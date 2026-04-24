@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is headless CMS asset delivery?", answer: "Headless CMS asset delivery is the automated process of pushing media assets to a headless CMS (like Contentful, Webflow, or HubSpot) via its management API — without installing a plugin or agent on the destination." },
+  { question: "Why is it hard to get assets into a headless CMS?", answer: "Headless CMSs are API-first and have no plugin architecture — every asset must be uploaded through their management API with proper authentication, format handling, and metadata. This requires custom code or a purpose-built delivery platform." },
+  { question: "Can I import images from Lightroom directly into Contentful?", answer: "Yes, with Syncific. Connect your Lightroom account as a source and Contentful as a destination. Syncific handles the OAuth, fetches your albums, converts images to AVIF, and uploads via the Contentful Management API." },
+  { question: "Does Syncific require a plugin on my headless CMS?", answer: "No. Syncific uses each headless CMS native management API for asset delivery. Contentful via the Management API, Webflow via the Assets API, and HubSpot via the File Manager API." },
+  { question: "How does Syncific deliver assets to Webflow without a plugin?", answer: "Syncific uses the Webflow Assets API to upload files directly to your Webflow site asset library. The broker authenticates via Webflow OAuth and delivers images pre-optimized." },
+  { question: "What is a webhook destination in Syncific?", answer: "A webhook destination lets you publish assets to any platform with an HTTP endpoint — including custom headless CMSs, Jamstack pipelines, or proprietary systems." },
+  { question: "Can Syncific deliver assets to a custom headless CMS via API?", answer: "Yes. Configure a webhook destination with your CMS upload endpoint, authentication headers, and metadata fields. Syncific delivers assets to your custom endpoint the same way it delivers to native destinations." },
+];
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Headless CMS Asset Delivery", "url": "https://syncific.com/headless-cms-asset-delivery", "publisher": { "@type": "Organization", "name": "Syncific" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const cmsPlatforms = [
+  { name: 'Contentful', api: 'Management API', format: 'AVIF', desc: 'Assets uploaded and published via the Contentful Management API. Full metadata support.', color: '#2478CC' },
+  { name: 'Webflow', api: 'Assets API + OAuth', format: 'AVIF', desc: 'Files delivered directly to your Webflow asset library with modern format support.', color: '#4353FF' },
+  { name: 'HubSpot', api: 'File Manager API', format: 'WebP', desc: 'Images uploaded to HubSpot File Manager. Available across pages, emails, social.', color: '#FF7A59' },
+];
+---
+<Base title="Headless CMS Asset Delivery — No Plugin Required | Syncific" description="Deliver creative assets to Contentful, Webflow, and HubSpot via native APIs. No plugin, no agent, no code on your CMS." canonicalUrl="https://syncific.com/headless-cms-asset-delivery" schema={schema}>
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[20%] left-[30%]" style="background: rgba(0,212,255,0.1);"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-cyan)] mb-6" data-reveal>Headless CMS</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">API-First Delivery for an<br/><span class="gradient-text">API-First CMS Stack.</span></h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">Deliver assets to Contentful, Webflow, and HubSpot via their native management APIs. No plugin. No agent. No code on your CMS.</p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">Deliver Assets — No Plugin Required &rarr;</a>
+  </div>
+</section>
+
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Native API Delivery to Every Headless CMS</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {cmsPlatforms.map((cms, i) => (
+        <div class="rounded-2xl border border-[var(--c-border)] p-8 hover:shadow-lg transition-shadow" data-reveal data-delay={String(i + 1)}>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-3 h-3 rounded-full" style={`background: ${cms.color}`}></div>
+            <h3 class="text-lg">{cms.name}</h3>
+          </div>
+          <p class="text-sm text-[var(--c-text-mid)] mb-3">{cms.desc}</p>
+          <p class="text-xs text-[var(--c-text-mid)]"><strong>API:</strong> {cms.api}</p>
+          <p class="text-xs text-[var(--c-text-mid)]"><strong>Format:</strong> {cms.format}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[800px] mx-auto px-6 md:px-12 text-center">
+    <h2 class="mb-6" data-reveal>Plus: Any Platform via Webhook</h2>
+    <p class="text-[var(--c-text-mid)] mb-8" data-reveal data-delay="1">Configure a webhook destination to deliver assets to any platform with an HTTP endpoint.</p>
+    <div class="rounded-2xl overflow-hidden border border-[var(--c-border)]" style="background: var(--c-void);" data-reveal data-delay="2">
+      <div class="p-6 font-mono text-xs text-left space-y-1">
+        <div style="color: var(--c-green);">POST https://your-cms.com/api/assets</div>
+        <div style="color: var(--c-text-muted);">Authorization: Bearer [your-token]</div>
+        <div style="color: var(--c-text-muted);">Content-Type: image/avif</div>
+        <div style="color: var(--c-cyan); margin-top: 8px;">HTTP 201 Created</div>
+      </div>
+    </div>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline mt-8" data-reveal>Connect Contentful or Webflow Free &rarr;</a>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="API-first delivery for an API-first CMS stack." buttonText="Connect Your Headless CMS" />
+
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    let particles = [];
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+      const srcX = w*0.15, midX = w*0.5, destX = w*0.85, y = h*0.5;
+      ctx.beginPath(); ctx.arc(srcX, y, 7, 0, Math.PI*2); ctx.fillStyle = '#3B7BFF'; ctx.fill();
+      ctx.font = '9px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.textAlign = 'center';
+      ctx.fillText('Source', srcX, y-14);
+      const bp = 1 + 0.03*Math.sin(time*0.05);
+      ctx.beginPath(); ctx.arc(midX, y, 10*bp, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(0,212,255,0.1)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(midX, y, 6, 0, Math.PI*2);
+      ctx.fillStyle = '#00D4FF'; ctx.fill();
+      const dests = [{c:'#2478CC',n:'Contentful'},{c:'#4353FF',n:'Webflow'},{c:'#FF7A59',n:'HubSpot'}];
+      const di = Math.floor(time/120)%3;
+      ctx.beginPath(); ctx.arc(destX, y, 7, 0, Math.PI*2); ctx.fillStyle = dests[di].c; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillText(dests[di].n, destX, y-14);
+      ctx.setLineDash([3,5]); ctx.lineDashOffset = -time*0.4;
+      ctx.beginPath(); ctx.moveTo(srcX+10, y); ctx.lineTo(midX-12, y);
+      ctx.strokeStyle = 'rgba(59,123,255,0.1)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(midX+12, y); ctx.lineTo(destX-10, y);
+      ctx.strokeStyle = 'rgba(0,229,160,0.1)'; ctx.stroke();
+      ctx.setLineDash([]);
+      if (time%70===0) particles.push({phase:0,t:0,sp:0.012});
+      for (let i=particles.length-1;i>=0;i--) {
+        const p=particles[i]; p.t+=p.sp;
+        if(p.t>=1){if(p.phase===0){p.phase=1;p.t=0;}else{particles.splice(i,1);continue;}}
+        const fx=p.phase===0?srcX+10:midX+12, tx=p.phase===0?midX-12:destX-10;
+        const x=fx+(tx-fx)*p.t;
+        ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
+        ctx.fillStyle=p.phase===0?'#3B7BFF':'#00E5A0'; ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "How does Syncific work for agencies managing multiple clients?", answer: "Syncific's Hub architecture lets you manage all client sources and destinations from a single account. You configure each client's creative tools as sources and their CMS platforms as destinations, then publish to specific clients or all clients simultaneously. Client credentials are isolated — Client A's WordPress credentials are never accessible to Client B's configuration." },
+  { question: "Can I publish different assets to different client CMSs from one Syncific account?", answer: "Yes. Syncific's destination groups let you define exactly which sources publish to which destinations. You can publish a Lightroom album specifically to Client A's Webflow site while publishing a different Figma export to Client B's Contentful space — in the same session." },
+  { question: "Does Syncific require me to install anything on my clients' websites?", answer: "No. Syncific connects to client CMS platforms via their native APIs. For WordPress, this uses Application Passwords (no plugin required). For Shopify, HubSpot, Contentful, and Webflow, Syncific uses their respective OAuth or API key systems. Your clients' sites stay untouched." },
+  { question: "How do I keep client credentials secure when publishing to their CMS?", answer: "Syncific's patented broker architecture stores all credentials server-side with AES-256 encryption. Client credentials are never stored in your local environment, never shared between client configurations, and never exposed in API responses or logs." },
+  { question: "Can I set up approval workflows before assets are published to a client site?", answer: "Yes. Syncific's per-destination sync control lets you set individual destinations to manual-approve mode. You run the sync diff to see what would be published, review the asset list, then approve specific destinations before triggering delivery." },
+  { question: "How many client destinations can I connect in Syncific?", answer: "Syncific's Max plan supports unlimited destinations. There's no per-destination or per-site cap — connect every client's CMS without upgrade friction." },
+  { question: "What CMS platforms does Syncific support for client publishing?", answer: "Native destinations: WordPress, Shopify, HubSpot, Contentful, and Webflow. Custom destinations via webhook support any platform with an HTTP upload API — including custom headless CMSs, Jamstack sites, and proprietary client platforms." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Creative Asset Publishing for Agencies", "url": "https://syncific.com/creative-asset-publishing-agencies", "publisher": { "@type": "Organization", "name": "Syncific" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const clients = [
+  { name: 'Acme Corp', dests: ['WordPress', 'Shopify'], color: '#3B7BFF' },
+  { name: 'Nova Studio', dests: ['Webflow', 'HubSpot'], color: '#00E5A0' },
+  { name: 'Bloom Agency', dests: ['Contentful', 'WordPress', 'Shopify'], color: '#9B6DFF' },
+  { name: 'Peak Digital', dests: ['Webflow'], color: '#00D4FF' },
+  { name: 'Harbor Co', dests: ['WordPress', 'HubSpot', 'Contentful'], color: '#FFB800' },
+  { name: 'Slate Media', dests: ['Shopify', 'Webflow'], color: '#FF7A59' },
+];
+---
+<Base title="Creative Asset Publishing for Agencies | Syncific" description="Manage every client's creative assets from one platform. Publish to WordPress, Shopify, HubSpot, Contentful, and Webflow — no plugins on client sites." canonicalUrl="https://syncific.com/creative-asset-publishing-agencies" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-amber)] mb-6" data-reveal>For Agencies</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      One Platform.<br/><span class="gradient-text">Every Client. Zero Plugins.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Manage all client sources and destinations from a single account. Publish to specific clients or all simultaneously. Client credentials isolated with AES-256 encryption.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Manage Every Client's Assets &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- CLIENT GRID -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>Your Agency Dashboard</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">Every client, every destination, one view. Isolated credentials, grouped publishing.</p>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {clients.map((client, i) => (
+        <div class="rounded-2xl border border-[var(--c-border)] p-6 hover:shadow-lg transition-shadow" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white" style={`background: ${client.color}`}>
+              {client.name.split(' ').map(w => w[0]).join('')}
+            </div>
+            <h3 class="text-lg">{client.name}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {client.dests.map(d => (
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-[var(--c-surface)] text-[var(--c-text-mid)]">{d}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- AGENCY FEATURES -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Built for Agency Workflows</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {[
+        { title: 'Workspace Isolation', desc: 'Each client lives in their own workspace. Sources, destinations, and credentials are completely isolated. No cross-contamination.' },
+        { title: 'Destination Groups', desc: 'Group destinations by client, project, or workflow. Publish to "Client A — All Sites" or "Staging Only" with one click.' },
+        { title: 'Approval Workflows', desc: 'Set destinations to manual-approve mode. Review what would be published before triggering delivery. Mix auto-sync and manual-approve across destinations.' },
+        { title: 'Team Access Control', desc: 'Invite team members with role-based access. Designers browse and select. Managers approve and publish. Admins manage credentials.' },
+        { title: 'No Client-Side Plugins', desc: 'Nothing installed on any client site. Connect via native APIs — Application Passwords for WordPress, OAuth for everything else.' },
+        { title: 'Unlimited Destinations', desc: 'Max plan supports unlimited destinations. Add every client\'s CMS without worrying about per-seat or per-site pricing.' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-6 border border-[var(--c-border)]" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <h3 class="mb-3 text-lg">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">Start Your Agency Free Trial &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="One platform. Every client. Zero plugins on their sites." buttonText="Start Agency Free Trial" />
+
+<!-- Hero: Hub animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const clientColors = ['#3B7BFF', '#00E5A0', '#9B6DFF', '#00D4FF', '#FFB800', '#FF7A59'];
+    let particles = [];
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5, cy = h * 0.45;
+      const radius = Math.min(w, h) * 0.25;
+
+      // Agency hub
+      const p = 1 + 0.03 * Math.sin(time * 0.04);
+      ctx.beginPath(); ctx.arc(cx, cy, 16 * p, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(59,123,255,0.12)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF'; ctx.fill();
+      ctx.font = 'bold 8px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.textAlign = 'center'; ctx.fillText('AGENCY', cx, cy + 26);
+
+      // Client nodes
+      clientColors.forEach((color, i) => {
+        const angle = (i / clientColors.length) * Math.PI * 2 - Math.PI / 2;
+        const nx = cx + Math.cos(angle) * radius;
+        const ny = cy + Math.sin(angle) * radius;
+
+        // Connection line
+        ctx.beginPath(); ctx.setLineDash([3, 5]); ctx.lineDashOffset = -time * 0.3;
+        ctx.moveTo(cx, cy); ctx.lineTo(nx, ny);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Node
+        ctx.beginPath(); ctx.arc(nx, ny, 6, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.globalAlpha = 0.7; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.font = '8px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.fillText(`Client ${i + 1}`, nx, ny + 16);
+      });
+
+      // Spawn particles from hub to clients
+      if (time % 50 === 0) {
+        const idx = Math.floor(Math.random() * clientColors.length);
+        const angle = (idx / clientColors.length) * Math.PI * 2 - Math.PI / 2;
+        particles.push({
+          t: 0, speed: 0.015, color: clientColors[idx],
+          tx: cx + Math.cos(angle) * radius,
+          ty: cy + Math.sin(angle) * radius,
+        });
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.t += pt.speed;
+        if (pt.t >= 1) { particles.splice(i, 1); continue; }
+        const x = cx + (pt.tx - cx) * pt.t;
+        const y = cy + (pt.ty - cy) * pt.t;
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = pt.color; ctx.fill();
+      }
+
+      // Counter
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.25)';
+      ctx.textAlign = 'center'; ctx.fillText('6 clients · 24 destinations · 1 publish', cx, cy + radius + 40);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

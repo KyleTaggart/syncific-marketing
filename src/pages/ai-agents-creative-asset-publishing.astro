@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is an AI agent for creative asset publishing?", answer: "An AI agent for creative asset publishing is a software agent — like Claude — that can autonomously execute publishing workflows through natural language instructions. Instead of navigating dashboards, you describe what you want: 'Publish my Lightroom shoot to the Webflow client site.' The agent handles the rest." },
+  { question: "What is MCP and how does it work with Syncific?", answer: "MCP (Model Context Protocol) is an open standard developed by Anthropic that lets AI assistants like Claude connect to external tools and services. Syncific's MCP server exposes 19 tools that Claude can call — browsing sources, running sync diffs, bulk publishing assets, generating alt text, and checking destination health — all through natural language prompts." },
+  { question: "Can I use Claude to publish assets to my CMS without logging into a dashboard?", answer: "Yes. Once you connect Syncific to Claude via the MCP server, you can trigger full publishing workflows through conversation. Claude can browse your Lightroom albums, identify new assets, optimize and publish them to any connected CMS destination, and report back — all without you opening the Syncific dashboard." },
+  { question: "What Syncific actions can I trigger through Claude?", answer: "Through the Syncific MCP server, Claude can: list connected sources and destinations, browse source assets, run sync diffs to identify unpublished assets, bulk import assets to any destination, generate alt text for images, run library health scans, check optimization reports, and manage destination configurations." },
+  { question: "Is the Syncific MCP server free to use?", answer: "The Syncific MCP server is included on all paid Syncific plans. You also need a paid Claude plan (Pro or above) to use custom MCP connections in Claude.ai." },
+  { question: "How does agentic publishing compare to traditional dashboard workflows?", answer: "Traditional dashboard workflows require navigating multiple screens, selecting assets, configuring destinations, and triggering publishes manually. Agentic publishing collapses this to a single natural language instruction. For teams already working in Claude, the publishing workflow happens inside the conversation — no context switch, no dashboard." },
+  { question: "Does Syncific work with AI tools other than Claude via MCP?", answer: "Syncific's MCP server follows the open Model Context Protocol standard, which means it's compatible with any MCP client — including Claude Desktop, Claude Code, and other MCP-compatible AI tools as the ecosystem matures." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "AI Agents and Creative Asset Publishing", "url": "https://syncific.com/ai-agents-creative-asset-publishing", "publisher": { "@type": "Organization", "name": "Syncific" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+
+const prompts = [
+  { user: "Publish my latest Lightroom shoot to the Webflow client site", responses: ["Running sync diff on Denver Architecture album...", "Found 23 new assets. Optimizing to AVIF...", "Publishing to Webflow... ✓ 23 assets delivered", "Alt text generated for all 23 images ✓"] },
+  { user: "Update the hero image on the HubSpot site — use the new version from Figma", responses: ["Browsing Figma file 'Brand Assets Q2'...", "Found updated hero-banner-v3 frame", "Optimizing to WebP for HubSpot...", "Replaced in place ✓ Same URL preserved"] },
+];
+---
+<Base title="AI Agents and Creative Asset Publishing | Syncific" description="Use Claude AI to publish creative assets to any CMS with a single prompt. Syncific's MCP server makes your entire publishing workflow agentic." canonicalUrl="https://syncific.com/ai-agents-creative-asset-publishing" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[15%] left-[25%]" style="background: rgba(155,109,255,0.1);"></div>
+
+  <!-- Terminal animation -->
+  <div class="relative z-10 w-full max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-purple)] mb-6 text-center" data-reveal>AI-Powered Publishing</p>
+    <h1 class="text-[var(--c-text-light)] mb-8 text-center" data-reveal data-delay="1">
+      The Publishing Workflow That<br/><span class="gradient-text">Starts With a Sentence.</span>
+    </h1>
+
+    <!-- Terminal mockup -->
+    <div class="rounded-2xl overflow-hidden border border-[var(--c-border-dark)]" style="background: var(--c-dark-card);" data-reveal data-delay="2">
+      <div class="flex items-center gap-2 px-4 py-3 border-b border-[var(--c-border-dark)]">
+        <div class="w-3 h-3 rounded-full" style="background: #ff5f57;"></div>
+        <div class="w-3 h-3 rounded-full" style="background: #ffbd2e;"></div>
+        <div class="w-3 h-3 rounded-full" style="background: #27c93f;"></div>
+        <span class="ml-3 text-xs text-[var(--c-text-muted)]">Claude + Syncific MCP</span>
+      </div>
+      <div class="p-6 font-mono text-sm leading-relaxed min-h-[200px]" id="terminalBody">
+        <div class="text-[var(--c-text-muted)] mb-4">
+          <span class="text-[var(--c-primary)]">you:</span> <span id="typingPrompt"></span><span id="cursor" class="animate-pulse">|</span>
+        </div>
+        <div id="responseLines" class="space-y-1"></div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8" data-reveal data-delay="3">
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);">
+        Connect Syncific to Claude — Free &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CLAUDE CAN DO -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>What Claude Can Do With Syncific</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {[
+        { title: 'Browse Source Libraries', desc: 'Claude lists your Lightroom albums, Figma frames, Canva designs, and cloud storage files.' },
+        { title: 'Run Sync Diffs', desc: 'Identify which assets are new, changed, or missing from each destination.' },
+        { title: 'Bulk Publish Assets', desc: '"Publish all new photos from my Spring album to WordPress and Contentful."' },
+        { title: 'Generate Alt Text', desc: 'AI-powered alt text for every image, aligned with your page\'s ranking queries.' },
+        { title: 'Check Destination Health', desc: 'Verify all destination connections are active and credentials are valid.' },
+        { title: 'Manage Settings', desc: 'Update autosync schedules, governance rules, and team access — all through conversation.' },
+      ].map((card, i) => (
+        <div class="p-6 rounded-2xl border border-[var(--c-border)] hover:shadow-lg transition-shadow" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <h3 class="mb-3 text-lg">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD vs AGENTIC -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Dashboard vs. Agentic Publishing</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="rounded-2xl border border-[var(--c-border)] p-8 bg-white" data-reveal>
+        <h3 class="mb-4 text-lg" style="color: var(--c-amber);">Traditional Dashboard</h3>
+        <ul class="space-y-2 text-sm text-[var(--c-text-mid)]">
+          <li>Open browser → Navigate to Syncific</li>
+          <li>Select source → Browse albums</li>
+          <li>Select assets → Choose destinations</li>
+          <li>Configure format → Click publish</li>
+          <li>Verify delivery → Check each CMS</li>
+          <li class="font-semibold pt-2">5 screens, 12 clicks, 2 minutes</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border-2 p-8 bg-white" style="border-color: var(--c-green);" data-reveal data-delay="1">
+        <h3 class="mb-4 text-lg" style="color: var(--c-green);">Agentic (Claude + MCP)</h3>
+        <ul class="space-y-2 text-sm text-[var(--c-text-mid)]">
+          <li>"Publish my Spring album to all client sites"</li>
+          <li class="font-semibold pt-2" style="color: var(--c-green);">1 sentence, 0 clicks, 14 seconds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="The publishing workflow that starts with a sentence." buttonText="Connect to Claude — Free" />
+
+<!-- Terminal typing animation -->
+<script>
+  const prompts = [
+    { user: "Publish my latest Lightroom shoot to the Webflow client site", responses: ["Running sync diff on Denver Architecture album...", "Found 23 new assets. Optimizing to AVIF...", "Publishing to Webflow... ✓ 23 assets delivered", "Alt text generated for all 23 images ✓"] },
+    { user: "Update the hero image on the HubSpot site — use the new version from Figma", responses: ["Browsing Figma file 'Brand Assets Q2'...", "Found updated hero-banner-v3 frame", "Optimizing to WebP for HubSpot...", "Replaced in place ✓ Same URL preserved"] },
+  ];
+  let promptIdx = 0;
+
+  async function typePrompt() {
+    const p = prompts[promptIdx % prompts.length];
+    const typingEl = document.getElementById('typingPrompt');
+    const respEl = document.getElementById('responseLines');
+    const cursorEl = document.getElementById('cursor');
+    if (!typingEl || !respEl) return;
+
+    typingEl.textContent = '';
+    respEl.innerHTML = '';
+
+    // Type user prompt
+    for (let i = 0; i < p.user.length; i++) {
+      typingEl.textContent += p.user[i];
+      await new Promise(r => setTimeout(r, 30 + Math.random() * 20));
+    }
+    if (cursorEl) cursorEl.style.display = 'none';
+
+    // Show responses
+    await new Promise(r => setTimeout(r, 800));
+    for (const line of p.responses) {
+      const div = document.createElement('div');
+      div.style.color = line.includes('✓') ? '#00E5A0' : 'rgba(232,237,248,0.55)';
+      div.innerHTML = `<span style="color: #9B6DFF;">claude:</span> ${line}`;
+      respEl.appendChild(div);
+      await new Promise(r => setTimeout(r, 600));
+    }
+
+    // Wait then reset
+    await new Promise(r => setTimeout(r, 4000));
+    promptIdx++;
+    if (cursorEl) cursorEl.style.display = 'inline';
+    typePrompt();
+  }
+
+  setTimeout(typePrompt, 1500);
+</script>
+</Base>

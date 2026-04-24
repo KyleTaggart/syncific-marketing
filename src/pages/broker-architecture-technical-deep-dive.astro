@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is a broker architecture for creative asset publishing?", answer: "A broker architecture places a secure intermediary server between creative tools and CMS destinations. The broker holds all OAuth credentials server-side, encrypted at rest. Neither the creative tool nor the CMS plugin ever handles raw credentials — the broker mediates every authenticated request on behalf of both sides." },
+  { question: "Why is storing OAuth credentials in a CMS plugin a security risk?", answer: "CMS plugins store credentials in the site's database, often in plaintext or weakly encrypted. If the database is compromised, every connected service's credentials are exposed simultaneously. A broker eliminates this by ensuring credentials never reach the plugin layer at all." },
+  { question: "How does Syncific's broker protect my credentials?", answer: "Syncific's broker encrypts all OAuth tokens at rest using AES-256. Credentials are stored only on the broker server — never in WordPress, Shopify, or any other destination. The plugin or web app communicates with the broker using a per-installation license key, not the raw OAuth token." },
+  { question: "Is Syncific's broker architecture patented?", answer: "Yes. Syncific's broker-based OAuth architecture for creative asset synchronization is covered by U.S. Patent Application No. 19/440,404, filed with priority date December 9, 2025. The application includes 41 claims across 3 independent claim sets covering the broker pattern, multi-surface activation, and credential isolation architecture." },
+  { question: "What does AES-256 encryption at rest mean for my credentials?", answer: "AES-256 is the encryption standard used by governments and financial institutions for classified data. 'At rest' means credentials are encrypted when stored on disk — even if the broker's storage were compromised, credentials would be unreadable without the encryption key, which is stored separately." },
+  { question: "What is the single-token multi-surface activation pattern?", answer: "This is a novel pattern covered in Syncific's patent continuation matter. A single authentication event on one surface (such as connecting Syncific inside Claude.ai) simultaneously activates the agent inside multiple surfaces (such as the WordPress dashboard and the Syncific web app) without requiring separate login flows on each." },
+  { question: "How is Syncific's security different from a direct API integration?", answer: "A direct API integration stores credentials in the application using them — meaning each WordPress plugin, each Shopify app, and each CMS connector holds its own copy of your OAuth tokens. Syncific centralizes credential storage in one hardened broker, reducing the attack surface from N credential stores to one, with AES-256 encryption and audit logging at every access point." },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebPage", "name": "Broker Architecture Technical Deep Dive", "url": "https://syncific.com/broker-architecture-technical-deep-dive", "description": "How Syncific's patented broker architecture secures OAuth credentials with AES-256 encryption between creative tools and CMS destinations.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+    { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+  ]
+};
+---
+<Base title="Broker Architecture Technical Deep Dive | Syncific" description="How Syncific's patented broker architecture secures OAuth credentials with AES-256 encryption between creative tools and CMS destinations." canonicalUrl="https://syncific.com/broker-architecture-technical-deep-dive" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[20%] right-[20%]" style="background: rgba(0,212,255,0.08);"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-cyan)] mb-6" data-reveal>Technical Deep Dive</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      Patented Broker Architecture.<br/><span class="gradient-text">AES-256 Credential Isolation.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Your OAuth tokens never touch your CMS. The broker holds everything, encrypted at rest, mediating every authenticated request.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4" data-reveal data-delay="3">
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);">See the Secure Architecture &rarr;</a>
+    </div>
+    <p class="mt-6 text-xs text-[var(--c-text-muted)]" data-reveal data-delay="3">Patent Pending &middot; U.S. App. No. 19/440,404</p>
+  </div>
+</section>
+
+<!-- HOW THE BROKER WORKS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>How the Broker Architecture Works</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      {[
+        { step: '01', title: 'Creative Tool Authenticates', desc: 'You connect Lightroom, Figma, or Canva. The OAuth token travels to the broker — never stored in your browser or CMS.', color: 'var(--c-primary)' },
+        { step: '02', title: 'Broker Encrypts & Stores', desc: 'AES-256 encryption at rest. The token is stored in the broker\'s isolated credential vault. Your license key is the only reference — no raw tokens in any API response.', color: 'var(--c-cyan)' },
+        { step: '03', title: 'Secure Delivery to CMS', desc: 'When publishing, the broker authenticates on your behalf. The CMS receives the asset via its native API. Credentials never touch the destination.', color: 'var(--c-green)' },
+      ].map((s, i) => (
+        <div class="text-center" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black mb-4" style={`color: ${s.color}`}>{s.step}</div>
+          <h3 class="mb-3">{s.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY LAYERS -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Security Layers</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {[
+        { title: 'AES-256 Encryption at Rest', desc: 'Every OAuth token is encrypted before storage using the same standard that protects classified government data.' },
+        { title: 'Credential Isolation', desc: 'Source credentials and destination credentials are stored separately. Compromising one does not expose the other.' },
+        { title: 'No Plugin-Side Credentials', desc: 'Unlike every sync plugin on the market, Syncific stores zero credentials in WordPress, Shopify, or any CMS database.' },
+        { title: 'Per-Installation License Keys', desc: 'Each Syncific installation communicates with the broker via a unique license key — never a raw OAuth token. Keys can be revoked instantly.' },
+        { title: 'Audit Logging', desc: 'Every credential access, token refresh, and asset delivery is logged. Full audit trail for compliance.' },
+        { title: 'Patent-Protected Architecture', desc: 'U.S. Patent Application No. 19/440,404 covers the broker pattern, multi-surface activation, and credential isolation — 41 claims across 3 independent claim sets.' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-6 border border-[var(--c-border)]" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <h3 class="mb-2 text-lg">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Broker vs. Plugin-Stored Credentials</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full max-w-3xl mx-auto text-sm">
+        <thead>
+          <tr class="border-b border-[var(--c-border)]">
+            <th class="text-left py-3 font-semibold"></th>
+            <th class="text-center py-3 font-semibold" style="color: var(--c-primary);">Syncific Broker</th>
+            <th class="text-center py-3 font-semibold text-[var(--c-text-mid)]">Typical Plugin</th>
+          </tr>
+        </thead>
+        <tbody class="text-[var(--c-text-mid)]">
+          {[
+            ['Credential storage', 'Encrypted broker server', 'CMS database (often plaintext)'],
+            ['Encryption standard', 'AES-256 at rest', 'Varies (often none)'],
+            ['Plugin has raw tokens?', 'Never', 'Always'],
+            ['Attack surface', '1 hardened broker', 'N CMS databases'],
+            ['Token revocation', 'Instant, centralized', 'Per-plugin, manual'],
+            ['Audit trail', 'Full logging', 'Usually none'],
+          ].map(([label, broker, plugin]) => (
+            <tr class="border-b border-[var(--c-border)]">
+              <td class="py-3 font-medium text-[var(--c-text-dark)]">{label}</td>
+              <td class="py-3 text-center">{broker}</td>
+              <td class="py-3 text-center">{plugin}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="The only creative asset platform built on a patented broker architecture." buttonText="Start a Secure Free Trial" />
+
+<!-- Hero: OAuth Flow animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    let particles = [];
+    let credCount = 14892;
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+
+      const srcX = w * 0.18, brokerX = w * 0.5, destX = w * 0.82;
+      const y = h * 0.5;
+
+      // Source node
+      ctx.beginPath(); ctx.arc(srcX, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF'; ctx.fill();
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.textAlign = 'center'; ctx.fillText('Creative Tool', srcX, y - 18);
+
+      // Broker node with lock
+      const bp = 1 + 0.03 * Math.sin(time * 0.05);
+      ctx.beginPath(); ctx.arc(brokerX, y, 20 * bp, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,212,255,0.1)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(brokerX, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#00D4FF'; ctx.fill();
+      // Lock icon
+      ctx.font = 'bold 10px DM Sans'; ctx.fillStyle = '#04070F'; ctx.textAlign = 'center';
+      ctx.fillText('🔒', brokerX, y + 4);
+      ctx.font = '9px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillText('BROKER', brokerX, y - 28);
+      ctx.font = '7px DM Sans'; ctx.fillStyle = 'rgba(0,212,255,0.5)';
+      ctx.fillText('AES-256', brokerX, y + 34);
+
+      // Dest node
+      ctx.beginPath(); ctx.arc(destX, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#00E5A0'; ctx.fill();
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.textAlign = 'center'; ctx.fillText('CMS Destination', destX, y - 18);
+
+      // Dashed lines
+      ctx.setLineDash([4, 6]); ctx.lineDashOffset = -time * 0.5;
+      ctx.beginPath(); ctx.moveTo(srcX + 12, y); ctx.lineTo(brokerX - 22, y);
+      ctx.strokeStyle = 'rgba(59,123,255,0.15)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(brokerX + 22, y); ctx.lineTo(destX - 12, y);
+      ctx.strokeStyle = 'rgba(0,229,160,0.15)'; ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Particles
+      if (time % 90 === 0) {
+        particles.push({ phase: 0, t: 0, speed: 0.012 });
+        credCount++;
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.phase === 0) { p.phase = 1; p.t = 0; }
+          else { particles.splice(i, 1); continue; }
+        }
+        const fromX = p.phase === 0 ? srcX + 12 : brokerX + 22;
+        const toX = p.phase === 0 ? brokerX - 22 : destX - 12;
+        const x = fromX + (toX - fromX) * p.t;
+        const color = p.phase === 0 ? '#3B7BFF' : '#00E5A0';
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+      }
+
+      // Counter
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.25)';
+      ctx.textAlign = 'center'; ctx.fillText(`${credCount.toLocaleString()} credentials secured`, w / 2, y + 60);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

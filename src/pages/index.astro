@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "What is Syncific?", answer: "Syncific is the automated delivery layer between your creative tools and your CMS platforms." }
+];
+---
+<Base title="Syncific — Sync Creative Assets to Any CMS" description="Test page">
+  <section class="relative min-h-screen flex items-center justify-center" style="background: var(--c-dark);">
+    <div class="text-center px-6">
+      <h1 class="text-[var(--c-text-light)]" data-reveal>Creative assets,<br/><span class="gradient-text">everywhere.</span></h1>
+      <p class="text-[var(--c-text-muted)] text-lg mt-6 max-w-lg mx-auto" data-reveal data-delay="1">Placeholder home — marketing pages coming.</p>
+      <a href="https://app.syncific.com" class="inline-flex mt-8 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary);" data-reveal data-delay="2">Start Free &rarr;</a>
+    </div>
+  </section>
+  <FAQ items={faqs} />
+  <CTABlock headline="The distribution layer your creative stack is missing." />
+</Base>

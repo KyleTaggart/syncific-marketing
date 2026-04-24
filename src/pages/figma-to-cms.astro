@@ -1,0 +1,306 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "Can I publish Figma assets directly to Contentful?", answer: "Yes. Syncific connects to Figma via OAuth, letting you browse your teams, projects, and files, select individual frames to export as image assets, and publish directly to Contentful via the Management API. Frames are rasterized at your specified resolution, converted to AVIF, and delivered to your Contentful media library." },
+  { question: "How is Syncific different from the Figma to Webflow plugin?", answer: "The native Figma to Webflow plugin transfers design components, styles, and layouts — it's a design system sync tool. Syncific publishes Figma frames as optimized image assets to CMS media libraries — it's an asset delivery tool. These solve completely different problems: the Figma/Webflow plugin is for design handoff, Syncific is for content publishing." },
+  { question: "How do I import Figma frames into HubSpot?", answer: "Connect Figma as a source and HubSpot as a destination in Syncific. Browse your Figma files, select the frames you want to publish, and trigger delivery. Syncific rasterizes the frames, converts to WebP (optimized for HubSpot's CDN), and uploads via the HubSpot File Manager API. Files appear in your HubSpot Files tool immediately." },
+  { question: "Does Syncific publish Figma components or just image assets?", answer: "Syncific publishes Figma frames as rasterized image assets. It does not transfer Figma components, variables, or design tokens — that's the domain of design system tools. Syncific's role is delivering finished visual assets from Figma to CMS media libraries for use in content." },
+  { question: "What happens to Figma assets in the CMS media library after publishing?", answer: "Published Figma assets appear as standard media library items in your CMS — no different from manually uploaded images. They include auto-generated alt text (via Syncific's AI enrichment), file name, dimensions, and format metadata. They can be used anywhere in your CMS content that accepts media." },
+  { question: "Can Syncific update Figma assets in a CMS when they change in Figma?", answer: "Yes. Syncific maps published frames to their destination instances. When a Figma frame is updated and re-published, Syncific delivers the updated asset in place — same URL, same asset ID, no broken content references. Your CMS content automatically reflects the updated design." },
+  { question: "Do I need a Figma paid plan to use Syncific?", answer: "Syncific connects to Figma via OAuth, which works with all Figma account tiers. However, access to specific Figma files and teams may depend on your Figma plan. Organization-level files typically require a Figma Organization or Business plan for API access." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Figma to CMS: Publish Frames to Contentful, HubSpot, Webflow", "url": "https://syncific.com/figma-to-cms", "description": "Publish Figma frames as optimized image assets to Contentful, HubSpot, and Webflow — no export step, no manual upload. Automatic rasterization and AVIF/WebP conversion.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+---
+<Base title="Figma to CMS: Publish Frames to Contentful, HubSpot, Webflow | Syncific" description="Publish Figma frames as optimized image assets to Contentful, HubSpot, and Webflow — no export step, no manual upload. Automatic rasterization and AVIF/WebP conversion." canonicalUrl="https://syncific.com/figma-to-cms" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-purple)] mb-6" data-reveal>Figma to CMS</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      Frame to Asset.<br/><span class="gradient-text">Figma to Every CMS.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Publish Figma frames as optimized image assets to Contentful, HubSpot, and Webflow. Not a design transfer. An asset delivery.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Publish Figma Assets to Any CMS &mdash; No Export Step &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      Not a design transfer. An asset delivery.
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>From Figma Frame to CMS Asset</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">Select frames in Figma. Syncific rasterizes, optimizes, and delivers to every connected CMS media library.</p>
+    <div class="grid md:grid-cols-4 gap-8">
+      {[
+        { num: '01', title: 'Connect Figma', desc: 'OAuth connection to your Figma teams, projects, and files. Browse everything from within Syncific.' },
+        { num: '02', title: 'Select Frames', desc: 'Choose individual frames to export as image assets. Each frame becomes a standalone media library item.' },
+        { num: '03', title: 'Rasterize & Optimize', desc: 'Frames render to images at your specified resolution. Automatic AVIF or WebP conversion per destination.' },
+        { num: '04', title: 'Deliver to CMS', desc: 'Optimized assets land in Contentful, HubSpot, and Webflow media libraries with alt text and metadata.' },
+      ].map((step, i) => (
+        <div class="text-center" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-4">{step.num}</div>
+          <h3 class="mb-3">{step.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Figma Frames, Delivered as CMS Assets</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { title: 'Figma to Contentful', desc: 'Frames rasterized and delivered via the Contentful Management API. AVIF format for optimal CDN performance. Assets appear in your media library with full metadata.', color: '#2478CC' },
+        { title: 'Figma to HubSpot', desc: 'Frames converted to WebP and uploaded via the HubSpot File Manager API. Optimized for HubSpot email, landing pages, and blog rendering.', color: '#FF7A59' },
+        { title: 'Figma to Webflow', desc: 'Frames delivered via the Webflow Assets API. AVIF format by default. Different from the Figma/Webflow design plugin — this is asset delivery, not design transfer.', color: '#4353FF' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="w-3 h-3 rounded-full mb-4" style={`background: ${card.color}`} />
+          <h3 class="mb-3">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See Figma to Contentful in Action &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN TOOL vs DELIVERY -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Design Transfer vs. Asset Delivery</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {[
+        { title: 'Design Transfer (Figma Plugin)', subtitle: 'What the Figma/Webflow plugin does', color: 'var(--c-text-mid)', items: ['Transfers components, styles, layouts', 'Design system synchronization', 'Single CMS target (Webflow only)', 'Design handoff workflow', 'Requires Figma plugin'] },
+        { title: 'Asset Delivery (Syncific)', subtitle: 'What Syncific does', color: 'var(--c-primary)', items: ['Publishes frames as optimized images', 'Multi-CMS media library delivery', 'Contentful, HubSpot, Webflow, and more', 'Content publishing workflow', 'No plugin on any destination'] },
+      ].map((col, i) => (
+        <div class="rounded-2xl p-8 border border-[var(--c-border)]" style={i === 1 ? 'background: var(--c-surface);' : ''} data-reveal data-delay={String(i + 1)}>
+          <h3 class="mb-1" style={`color: ${col.color}`}>{col.title}</h3>
+          <p class="text-xs text-[var(--c-text-mid)] mb-4">{col.subtitle}</p>
+          <ul class="space-y-2">
+            {col.items.map(item => (
+              <li class="flex items-start gap-2 text-sm text-[var(--c-text-mid)]">
+                <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background: ${col.color}`} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="Figma designs it. Syncific delivers it." buttonText="Start Publishing Figma Assets Free" />
+
+<!-- Hero: Frame to Asset animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const destColors = [
+      { label: 'Contentful', color: '#2478CC' },
+      { label: 'HubSpot', color: '#FF7A59' },
+      { label: 'Webflow', color: '#4353FF' },
+    ];
+
+    let particles = [];
+    let rasterizePhase = 0;
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+
+      const figmaX = w * 0.15;
+      const brokerX = w * 0.5;
+      const destX = w * 0.82;
+      const centerY = h * 0.45;
+
+      // Figma frame (left) - purple selection glow
+      const selGlow = 0.3 + 0.15 * Math.sin(time * 0.04);
+      ctx.save();
+      ctx.translate(figmaX, centerY);
+
+      // Selection handles (Figma style)
+      ctx.strokeStyle = `rgba(155,109,255,${selGlow})`;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-30, -38, 60, 76);
+
+      // Corner handles
+      const handles = [[-30,-38],[30,-38],[-30,38],[30,38]];
+      handles.forEach(([hx, hy]) => {
+        ctx.fillStyle = '#9B6DFF';
+        ctx.fillRect(hx - 3, hy - 3, 6, 6);
+      });
+
+      // Frame content (design elements)
+      ctx.fillStyle = 'rgba(155,109,255,0.06)';
+      ctx.fillRect(-26, -34, 52, 68);
+
+      // Design shapes
+      ctx.fillStyle = 'rgba(155,109,255,0.2)';
+      ctx.fillRect(-18, -26, 36, 14);
+      ctx.fillStyle = 'rgba(59,123,255,0.2)';
+      ctx.beginPath();
+      ctx.arc(0, 2, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0,229,160,0.2)';
+      ctx.fillRect(-14, 18, 28, 10);
+
+      ctx.restore();
+
+      ctx.font = '8px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(155,109,255,0.5)';
+      ctx.textAlign = 'center';
+      ctx.fillText('FIGMA FRAME', figmaX, centerY + 52);
+
+      // Broker / rasterizer (center)
+      rasterizePhase = (time % 200) / 200;
+      const bPulse = 1 + 0.03 * Math.sin(time * 0.05);
+
+      // Rasterization effect
+      if (rasterizePhase > 0.3 && rasterizePhase < 0.7) {
+        const rasterProgress = (rasterizePhase - 0.3) / 0.4;
+        ctx.fillStyle = 'rgba(155,109,255,0.06)';
+        ctx.beginPath();
+        ctx.roundRect(brokerX - 20, centerY - 24, 40, 48 * rasterProgress, 4);
+        ctx.fill();
+
+        // Scan line
+        ctx.strokeStyle = 'rgba(155,109,255,0.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(brokerX - 18, centerY - 24 + 48 * rasterProgress);
+        ctx.lineTo(brokerX + 18, centerY - 24 + 48 * rasterProgress);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(brokerX, centerY, 14 * bPulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(59,123,255,0.12)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(brokerX, centerY, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF';
+      ctx.fill();
+
+      ctx.font = 'bold 7px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.fillText('RASTERIZE', brokerX, centerY + 28);
+
+      // Connection lines
+      ctx.beginPath();
+      ctx.setLineDash([3, 5]);
+      ctx.lineDashOffset = -time * 0.4;
+      ctx.moveTo(figmaX + 33, centerY);
+      ctx.lineTo(brokerX - 16, centerY);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Destination panels
+      destColors.forEach((dest, i) => {
+        const dy = centerY - 50 + i * 50;
+
+        ctx.beginPath();
+        ctx.setLineDash([3, 5]);
+        ctx.lineDashOffset = -time * 0.3;
+        ctx.moveTo(brokerX + 16, centerY);
+        ctx.lineTo(destX - 28, dy);
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Media library card
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.beginPath();
+        ctx.roundRect(destX - 28, dy - 16, 56, 32, 4);
+        ctx.fill();
+
+        // Thumbnail
+        ctx.fillStyle = `${dest.color}22`;
+        ctx.fillRect(destX - 22, dy - 10, 14, 20);
+
+        ctx.font = '7px DM Sans, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.textAlign = 'left';
+        ctx.fillText(dest.label, destX - 4, dy - 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.fillText('+ alt text', destX - 4, dy + 8);
+      });
+
+      // Particles
+      if (time % 90 === 0) {
+        const di = Math.floor(Math.random() * destColors.length);
+        particles.push({
+          phase: 'to_broker', t: 0, speed: 0.01,
+          destIdx: di,
+          destY: centerY - 50 + di * 50,
+        });
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.phase === 'to_broker') {
+            p.phase = 'to_dest'; p.t = 0;
+          } else {
+            particles.splice(i, 1); continue;
+          }
+        }
+        let x, y;
+        if (p.phase === 'to_broker') {
+          x = figmaX + 33 + (brokerX - 16 - figmaX - 33) * p.t;
+          y = centerY;
+        } else {
+          x = brokerX + 16 + (destX - 28 - brokerX - 16) * p.t;
+          y = centerY + (p.destY - centerY) * p.t;
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = p.phase === 'to_broker' ? '#9B6DFF' : destColors[p.destIdx].color;
+        ctx.fill();
+      }
+
+      // Counter
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText('3 frames → 9 assets delivered (3 per destination)', w * 0.5, h * 0.8);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

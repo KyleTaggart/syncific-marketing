@@ -1,0 +1,277 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "Can I publish Canva designs directly to Webflow?", answer: "Yes. Syncific connects to Canva via OAuth and lets you browse your designs, select individual pages or full designs to export, and publish directly to Webflow's asset library — no download step, no manual upload. The design is converted to AVIF and delivered via the Webflow Assets API." },
+  { question: "How do I import Canva assets into Contentful?", answer: "Connect Canva as a source and Contentful as a destination in Syncific. Browse your Canva designs, select the pages or assets you want to publish, and click Publish. Syncific exports from Canva at full resolution, converts to AVIF, and delivers to Contentful via the Management API. Assets appear in your Contentful media library immediately." },
+  { question: "Why doesn't Canva have a native CMS publishing feature?", answer: "Canva's business model centers on keeping users within the Canva platform. Publishing assets directly to third-party CMSs would route users away from Canva's ecosystem. Additionally, Canva's own API security requirements make credential-in-plugin architectures non-compliant — the secure path requires a broker, which is Syncific's patented architecture." },
+  { question: "Is it safe to connect Canva to my CMS through Syncific?", answer: "Yes. Syncific's patented broker architecture stores all OAuth credentials server-side with AES-256 encryption. Your Canva OAuth token and your CMS API credentials never touch each other — the broker mediates every request. Canva has verified and approved Syncific's integration architecture." },
+  { question: "What Canva asset types can Syncific publish to a CMS?", answer: "Syncific can publish individual Canva design pages as image assets. Each page is exported at full resolution from Canva and delivered as an optimized image (AVIF or WebP) to your CMS media library. Video exports and multi-page documents are on the roadmap." },
+  { question: "How does Syncific handle Canva design updates after initial publish?", answer: "Syncific maps each published Canva design page to its destination instance. When you update a design in Canva and re-publish through Syncific, the asset is updated in place at every connected destination — the same URL and asset ID are preserved, so no references break in your CMS content." },
+  { question: "Do I need a Canva Pro account to use Syncific?", answer: "Syncific connects to Canva via OAuth, which is available to all Canva account tiers. However, some Canva features (like certain design types or higher-resolution exports) may require a Canva Pro or Teams subscription. Syncific publishes whatever your Canva account can export." },
+];
+
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Canva to CMS: Publish Designs to Webflow, Contentful, HubSpot", "url": "https://syncific.com/canva-to-cms", "description": "Publish Canva designs directly to Webflow, Contentful, and HubSpot — no download, no manual upload. Automatic AVIF conversion and in-place updates.", "publisher": { "@type": "Organization", "name": "Syncific", "url": "https://syncific.com" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+---
+<Base title="Canva to CMS: Publish Designs to Webflow, Contentful, HubSpot | Syncific" description="Publish Canva designs directly to Webflow, Contentful, and HubSpot — no download, no manual upload. Automatic AVIF conversion and in-place updates." canonicalUrl="https://syncific.com/canva-to-cms" schema={schema}>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-cyan)] mb-6" data-reveal>Canva to CMS</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">
+      The Design Delivery.<br/><span class="gradient-text">Canva to Every CMS.</span>
+    </h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">
+      Publish Canva designs directly to Webflow, Contentful, and HubSpot. No download step. No manual upload. Automatic AVIF conversion and in-place updates.
+    </p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">
+      Publish Your Canva Designs to Any CMS Free &rarr;
+    </a>
+    <div class="mt-4 text-sm text-[var(--c-text-muted)]" data-reveal data-delay="3">
+      1 design &rarr; 3 destinations &rarr; 0 manual steps
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>From Canva to CMS in Three Steps</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">No export. No download. No manual upload to each platform.</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      {[
+        { num: '01', title: 'Browse Canva Designs', desc: 'Syncific connects to Canva via OAuth. Browse your designs, select individual pages or full multi-page exports.' },
+        { num: '02', title: 'Optimize & Convert', desc: 'The broker converts each design page to AVIF or WebP — optimized for the specific destination CMS.' },
+        { num: '03', title: 'Deliver to Every CMS', desc: 'Designs land in Webflow, Contentful, and HubSpot media libraries simultaneously. Alt text and metadata included.' },
+      ].map((step, i) => (
+        <div class="text-center" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-4">{step.num}</div>
+          <h3 class="mb-3">{step.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>Canva Designs, Everywhere They Need to Be</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { title: 'Canva to Webflow', desc: 'Designs delivered via the Webflow Assets API. AVIF format by default for optimal Core Web Vitals. Assets appear in your Webflow Assets panel instantly.', color: '#4353FF' },
+        { title: 'Canva to Contentful', desc: 'Full-resolution export delivered via the Contentful Management API. AVIF conversion with automatic WebP fallback on Contentful CDN.', color: '#2478CC' },
+        { title: 'Canva to HubSpot', desc: 'Designs uploaded via the HubSpot File Manager API. WebP format for reliable rendering across HubSpot email, landing pages, and blog.', color: '#FF7A59' },
+      ].map((card, i) => (
+        <div class="bg-white rounded-2xl p-8 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="w-3 h-3 rounded-full mb-4" style={`background: ${card.color}`} />
+          <h3 class="mb-3">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="text-center mt-12" data-reveal>
+      <a href="https://app.syncific.com" class="inline-flex items-center gap-2 text-[var(--c-primary)] font-semibold hover:underline">See Canva to Webflow in Action &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- IN-PLACE UPDATES -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-4" data-reveal>Update Once, Update Everywhere</h2>
+    <p class="text-center text-[var(--c-text-mid)] mb-16 max-w-xl mx-auto" data-reveal data-delay="1">Edit your Canva design, re-publish through Syncific, and every CMS instance updates in place. Same URL, same asset ID, zero broken references.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      {[
+        { title: 'Persistent Mapping', desc: 'Every published Canva page is mapped to its destination instance. Syncific tracks the relationship across all CMS platforms.' },
+        { title: 'In-Place Replacement', desc: 'Updated designs replace the existing asset — same URL, same attachment ID. No duplicate uploads, no broken content references.' },
+        { title: 'Secure Broker', desc: 'Canva OAuth token and CMS credentials never touch each other. The broker mediates every request with AES-256 encryption at rest.' },
+        { title: 'Multi-Page Support', desc: 'Publish individual Canva design pages as separate image assets. Each page exports at full resolution and delivers independently.' },
+      ].map((card, i) => (
+        <div class="rounded-2xl border border-[var(--c-border)] p-6" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+          <h3 class="mb-3 text-lg">{card.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="Canva creates it. Syncific delivers it." buttonText="Start Publishing Canva Designs Free" />
+
+<!-- Hero: Design Delivery animation -->
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+
+    const destColors = [
+      { label: 'Webflow', color: '#4353FF' },
+      { label: 'Contentful', color: '#2478CC' },
+      { label: 'HubSpot', color: '#FF7A59' },
+    ];
+
+    let particles = [];
+
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+
+      const canvaX = w * 0.15;
+      const brokerX = w * 0.5;
+      const destX = w * 0.82;
+      const centerY = h * 0.45;
+
+      // Canva design canvas (left)
+      const canvaPulse = 1 + 0.02 * Math.sin(time * 0.04);
+      ctx.save();
+      ctx.translate(canvaX, centerY);
+      ctx.scale(canvaPulse, canvaPulse);
+      // Canva-teal frame
+      ctx.strokeStyle = '#00C4CC';
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.4;
+      ctx.strokeRect(-32, -40, 64, 80);
+      ctx.globalAlpha = 1;
+      // Design shapes inside
+      ctx.fillStyle = 'rgba(0,196,204,0.08)';
+      ctx.fillRect(-28, -36, 56, 72);
+      // Colored shapes suggesting a design
+      ctx.fillStyle = 'rgba(59,123,255,0.3)';
+      ctx.fillRect(-20, -28, 40, 16);
+      ctx.fillStyle = 'rgba(155,109,255,0.25)';
+      ctx.beginPath();
+      ctx.arc(-8, 4, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0,229,160,0.25)';
+      ctx.fillRect(-16, 18, 32, 12);
+      ctx.restore();
+
+      ctx.font = '8px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(0,196,204,0.5)';
+      ctx.textAlign = 'center';
+      ctx.fillText('CANVA', canvaX, centerY + 54);
+
+      // Broker node (center)
+      const bPulse = 1 + 0.03 * Math.sin(time * 0.05);
+      ctx.beginPath();
+      ctx.arc(brokerX, centerY, 16 * bPulse, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(59,123,255,0.12)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(brokerX, centerY, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B7BFF';
+      ctx.fill();
+
+      // Format badge
+      const badgePhase = Math.floor(time / 120) % 2;
+      ctx.font = 'bold 7px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.fillText(badgePhase === 0 ? 'PNG → AVIF' : 'OPTIMIZING', brokerX, centerY + 28);
+
+      // Connection lines
+      ctx.beginPath();
+      ctx.setLineDash([3, 5]);
+      ctx.lineDashOffset = -time * 0.4;
+      ctx.moveTo(canvaX + 35, centerY);
+      ctx.lineTo(brokerX - 18, centerY);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Destination panels (right)
+      destColors.forEach((dest, i) => {
+        const dy = centerY - 50 + i * 50;
+
+        // Connection from broker
+        ctx.beginPath();
+        ctx.setLineDash([3, 5]);
+        ctx.lineDashOffset = -time * 0.3;
+        ctx.moveTo(brokerX + 18, centerY);
+        ctx.lineTo(destX - 30, dy);
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Media library card
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.beginPath();
+        ctx.roundRect(destX - 30, dy - 16, 60, 32, 4);
+        ctx.fill();
+        ctx.strokeStyle = `${dest.color}33`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Thumbnail placeholder
+        ctx.fillStyle = `${dest.color}22`;
+        ctx.fillRect(destX - 24, dy - 10, 16, 20);
+
+        ctx.font = '7px DM Sans, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.textAlign = 'left';
+        ctx.fillText(dest.label, destX - 4, dy + 2);
+      });
+
+      // Particles: canva → broker → destinations
+      if (time % 100 === 0) {
+        const di = Math.floor(Math.random() * destColors.length);
+        particles.push({
+          phase: 'to_broker', t: 0, speed: 0.012,
+          destIdx: di,
+          destY: centerY - 50 + di * 50,
+          color: '#00C4CC',
+        });
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.phase === 'to_broker') {
+            p.phase = 'to_dest'; p.t = 0; p.color = destColors[p.destIdx].color;
+          } else {
+            particles.splice(i, 1); continue;
+          }
+        }
+        let x, y;
+        if (p.phase === 'to_broker') {
+          x = canvaX + 35 + (brokerX - 18 - canvaX - 35) * p.t;
+          y = centerY;
+        } else {
+          x = brokerX + 18 + (destX - 30 - brokerX - 18) * p.t;
+          y = centerY + (p.destY - centerY) * p.t;
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+
+      // Counter
+      ctx.font = '10px DM Sans, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.textAlign = 'center';
+      ctx.fillText('1 design → 3 destinations → 0 manual steps', w * 0.5, h * 0.8);
+
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

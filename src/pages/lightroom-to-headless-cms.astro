@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import CTABlock from '../components/CTABlock.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqs = [
+  { question: "Can I publish Lightroom photos directly to Webflow without exporting?", answer: "Yes. Syncific connects to Lightroom Cloud via Adobe's OAuth API. You browse your albums directly in Syncific, select photos, and publish to Webflow in one step. No export to your hard drive, no manual upload." },
+  { question: "How do I import a Lightroom album into Contentful?", answer: "Connect Adobe Lightroom as a source in Syncific, then add Contentful as a destination using your Contentful Management API key. Browse to your Lightroom album in Syncific, select the photos you want to publish, and click Publish." },
+  { question: "Does Syncific support Lightroom Classic or only Lightroom Cloud?", answer: "Syncific currently supports Lightroom Cloud (the subscription-based version) via Adobe's OAuth API. Lightroom Classic stores files locally and does not have an OAuth-accessible cloud API." },
+  { question: "What image format does Syncific use when publishing to Webflow?", answer: "Syncific converts Lightroom photos to AVIF format when delivering to Webflow, as Webflow's CDN fully supports AVIF and it delivers the best combination of quality and file size (typically 80-90% smaller than the original JPEG)." },
+  { question: "How does Syncific handle Lightroom photo updates after initial publish?", answer: "Syncific maintains a source-to-destination map for every published asset. When you update a photo in Lightroom (re-edit, crop, replace), Syncific detects the change and updates the asset in place at every connected destination." },
+  { question: "Is there a limit to how many Lightroom photos I can publish through Syncific?", answer: "No hard limit. Syncific processes large batches asynchronously — photos queue through the delivery pipeline and land in your destination without timeouts." },
+  { question: "Do I need to install anything on my Webflow or Contentful account to use Syncific?", answer: "No. Syncific connects to Webflow via the Webflow Assets API and to Contentful via the Contentful Management API. No plugin, extension, or agent is installed on either platform." },
+];
+const schema = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebPage", "name": "Lightroom to Headless CMS", "url": "https://syncific.com/lightroom-to-headless-cms", "publisher": { "@type": "Organization", "name": "Syncific" } },
+  { "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })) }
+]};
+---
+<Base title="Lightroom to Headless CMS — Publish Photos Without Exporting | Syncific" description="Publish Lightroom photos directly to Webflow, Contentful, and HubSpot. No export step, automatic AVIF conversion, in-place updates." canonicalUrl="https://syncific.com/lightroom-to-headless-cms" schema={schema}>
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--c-dark);">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="hero-glow absolute top-[15%] left-[20%]" style="background: rgba(59,123,255,0.12);"></div>
+  <canvas id="heroCanvas" class="absolute inset-0 w-full h-full" style="z-index: 1;"></canvas>
+  <div class="relative z-10 text-center max-w-4xl mx-auto px-6 md:px-12 pt-24">
+    <p class="caption text-[var(--c-primary)] mb-6" data-reveal>Lightroom to CMS</p>
+    <h1 class="text-[var(--c-text-light)] mb-6" data-reveal data-delay="1">Your Photos Are in Lightroom.<br/><span class="gradient-text">Your Client's CMS Is Webflow. Here's the Bridge.</span></h1>
+    <p class="text-lg text-[var(--c-text-muted)] max-w-2xl mx-auto mb-8" data-reveal data-delay="2">Browse your Lightroom albums. Select photos. Publish to Webflow, Contentful, and HubSpot — with automatic AVIF conversion. No export. No upload.</p>
+    <a href="https://app.syncific.com" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white" style="background: var(--c-primary); box-shadow: 0 0 32px var(--c-primary-glow);" data-reveal data-delay="3">Publish Your Albums Free &rarr;</a>
+  </div>
+</section>
+
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12">
+    <h2 class="text-center mb-16" data-reveal>From Lightroom Album to Live CMS in 3 Steps</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      {[
+        { step: '01', title: 'Connect Lightroom', desc: 'One-click OAuth connection to Adobe Creative Cloud. Syncific accesses your Lightroom Cloud albums read-only.' },
+        { step: '02', title: 'Browse & Select', desc: 'Browse albums directly in Syncific. Select individual photos or entire albums. Preview before publishing.' },
+        { step: '03', title: 'Publish to Any CMS', desc: 'Photos convert to AVIF/WebP automatically and deliver to Webflow, Contentful, HubSpot — or all three simultaneously.' },
+      ].map((s, i) => (
+        <div class="text-center" data-reveal data-delay={String(i + 1)}>
+          <div class="text-5xl font-black gradient-text mb-4">{s.step}</div>
+          <h3 class="mb-3">{s.title}</h3>
+          <p class="text-sm text-[var(--c-text-mid)]">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-24 md:py-32" style="background: var(--c-surface);">
+  <div class="max-w-[900px] mx-auto px-6 md:px-12 text-center">
+    <h2 class="mb-6" data-reveal>Automatic Format Optimization</h2>
+    <p class="text-[var(--c-text-mid)] mb-12" data-reveal data-delay="1">Your Lightroom originals stay untouched. Syncific creates optimized delivery copies for each destination.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      {[
+        { dest: 'Webflow', format: 'AVIF', savings: '88%' },
+        { dest: 'Contentful', format: 'AVIF', savings: '90%' },
+        { dest: 'HubSpot', format: 'WebP', savings: '82%' },
+      ].map((d, i) => (
+        <div class="bg-white rounded-2xl p-6 border border-[var(--c-border)]" data-reveal data-delay={String(i + 1)}>
+          <div class="font-bold mb-1">{d.dest}</div>
+          <div class="text-2xl font-black gradient-text">{d.format}</div>
+          <div class="text-sm text-[var(--c-text-mid)]">~{d.savings} smaller</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<FAQ items={faqs} />
+<CTABlock headline="Your client's CMS is Webflow. Your photos are in Lightroom. Here's the bridge." buttonText="Publish Your Albums Free" />
+
+<script>
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+    const dpr = window.devicePixelRatio || 1;
+    function resize() { w = canvas.offsetWidth; h = canvas.offsetHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    let particles = [];
+    function draw() {
+      time++;
+      ctx.clearRect(0, 0, w, h);
+      const lrX = w*0.15, brokerX = w*0.5, y = h*0.5;
+      const dests = [{x: w*0.8, y: y-30, c: '#4353FF', n: 'Webflow'},{x: w*0.85, y: y, c: '#2478CC', n: 'Contentful'},{x: w*0.8, y: y+30, c: '#FF7A59', n: 'HubSpot'}];
+      // LR album grid
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        ctx.fillStyle = `rgba(255,200,100,${0.04 + Math.random()*0.03})`;
+        ctx.fillRect(lrX - 30 + c*16, y - 24 + r*16, 14, 14);
+      }
+      ctx.font = '9px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.textAlign = 'center';
+      ctx.fillText('Lightroom Album', lrX, y + 36);
+      // Broker
+      const p = 1 + 0.03 * Math.sin(time*0.05);
+      ctx.beginPath(); ctx.arc(brokerX, y, 10*p, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(0,212,255,0.1)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(brokerX, y, 6, 0, Math.PI*2);
+      ctx.fillStyle = '#00D4FF'; ctx.fill();
+      ctx.font = '7px DM Sans'; ctx.fillStyle = 'rgba(0,212,255,0.4)';
+      ctx.fillText('JPEG → AVIF', brokerX, y + 22);
+      // Dests
+      dests.forEach(d => {
+        ctx.beginPath(); ctx.arc(d.x, d.y, 5, 0, Math.PI*2);
+        ctx.fillStyle = d.c; ctx.globalAlpha = 0.7; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.font = '8px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.textAlign = 'left'; ctx.fillText(d.n, d.x + 10, d.y + 3);
+      });
+      // Particles
+      if (time % 40 === 0) {
+        const d = dests[Math.floor(Math.random()*3)];
+        particles.push({ phase:0, t:0, sp:0.012, dx:d.x, dy:d.y, dc:d.c });
+      }
+      for (let i = particles.length-1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.t += pt.sp;
+        if (pt.t >= 1) { if (pt.phase===0){pt.phase=1;pt.t=0;}else{particles.splice(i,1);continue;} }
+        const fx = pt.phase===0 ? lrX+30 : brokerX+12;
+        const tx = pt.phase===0 ? brokerX-12 : pt.dx-8;
+        const fy = pt.phase===0 ? y : y;
+        const ty = pt.phase===0 ? y : pt.dy;
+        const x = fx + (tx-fx)*pt.t, yy = fy + (ty-fy)*pt.t;
+        ctx.beginPath(); ctx.arc(x, yy, 2.5, 0, Math.PI*2);
+        ctx.fillStyle = pt.phase===0 ? '#FFB800' : pt.dc; ctx.fill();
+      }
+      ctx.font = '10px DM Sans'; ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.textAlign = 'center';
+      ctx.fillText('12 photos · 3 destinations · Avg 82% smaller', w/2, y+60);
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener('resize', resize);
+  }
+</script>
+</Base>

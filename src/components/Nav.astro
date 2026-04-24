@@ -1,0 +1,80 @@
+---
+const links = [
+  { label: 'Features', href: '/creative-asset-distribution' },
+  { label: 'Use Cases', href: '/creative-asset-publishing-agencies' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'MCP', href: '/mcp-server-publish-creative-assets' },
+];
+---
+<nav id="site-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: transparent;">
+  <div class="max-w-[1160px] mx-auto px-6 md:px-12 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="/" class="text-xl font-extrabold tracking-tight gradient-text">Syncific</a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      {links.map(link => (
+        <a href={link.href} class="text-sm font-medium text-[var(--c-text-muted)] hover:text-[var(--c-text-light)] transition-colors">
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA + Mobile toggle -->
+    <div class="flex items-center gap-3">
+      <a href="https://app.syncific.com"
+        class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+        style="background: var(--c-primary); box-shadow: 0 0 24px var(--c-primary-glow);">
+        Start Free
+      </a>
+      <button id="nav-toggle" class="md:hidden w-9 h-9 flex items-center justify-center text-[var(--c-text-light)]" aria-label="Menu">
+        <svg id="nav-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        <svg id="nav-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile overlay -->
+  <div id="nav-mobile" class="hidden fixed inset-0 top-16 z-40 flex flex-col items-center justify-center gap-6" style="background: var(--c-void);">
+    {links.map(link => (
+      <a href={link.href} class="text-lg font-semibold text-[var(--c-text-light)] hover:text-white">
+        {link.label}
+      </a>
+    ))}
+    <a href="https://app.syncific.com"
+      class="mt-4 px-8 py-3 rounded-full text-base font-semibold text-white"
+      style="background: var(--c-primary);">
+      Start Free
+    </a>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('nav-toggle');
+  const mobile = document.getElementById('nav-mobile');
+  const iconOpen = document.getElementById('nav-icon-open');
+  const iconClose = document.getElementById('nav-icon-close');
+  let open = false;
+
+  // Scroll: add backdrop
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(4,7,15,0.85)';
+      nav.style.backdropFilter = 'blur(16px)';
+      nav.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.borderBottom = 'none';
+    }
+  }, { passive: true });
+
+  // Mobile toggle
+  toggle?.addEventListener('click', () => {
+    open = !open;
+    mobile?.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  });
+</script>
